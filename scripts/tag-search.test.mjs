@@ -41,4 +41,18 @@ assert.deepEqual(
   }],
   "데스크톱용 구글 드라이브 영상은 해당 강의 항목에서 검색되어야 함",
 );
+/* 옛 태그 검색어는 항목별 keywords 로 원래 항목에만 — 12-02 사용자님 결정(개념 absorbs 는 검색어 아님) */
+const hashes = (q) => Find.search(q).filter((e) => e.kind === "항목").map((e) => e.hash);
+assert.equal(hashes("회의")[0], "#a08", "「회의」로 찾으면 구글 미트 항목이 1등");
+assert.ok(hashes("설문").includes("#a10"), "「설문」으로 설문지 항목이 찾아져야 함");
+/* 「개인정보」는 옛 태그로는 dxax 하나뿐 — 1등이어야 하고, 본문에 그 말이 없는 계정·보안 항목(a05-gcpw 등)으로 퍼지면 안 됨.
+   본문(강의 정리)에 「개인정보」가 나오는 항목은 글자 검색이라 함께 걸린다(태그와 무관). */
+const privacy = hashes("개인정보");
+assert.equal(privacy[0], "#dxax", "「개인정보」는 원래 항목(dxax)이 1등");
+for (const id of ["#a05-gcpw", "#a05-flex", "#setup", "#a05"]) {
+  assert.ok(!privacy.includes(id), `「개인정보」가 개념(계정·보안)을 타고 ${id} 로 퍼지면 안 됨`);
+}
+assert.ok(hashes("보안").includes("#b06-sec"), "「보안」으로 앱 보안 점검 항목이 찾아져야 함");
+assert.ok(hashes("앱스스크립트").includes("#b03"), "도구 absorbs 「앱스스크립트」도 검색어");
+assert.ok(!Find.conceptNames(Find.tagMatches(["협업"])[0]).includes("회의"), "absorbs 는 화면 표시에 안 나옴");
 console.log("tag search: ok");

@@ -452,6 +452,10 @@ a.pg:hover { border-color: var(--brand); }
   border: 1px solid var(--line); border-radius: 99px; padding: 2px 10px;
 }
 .tg:hover { border-color: var(--brand); color: var(--brand); }
+/* 「기초」·「사례」는 관계도로 가는 주제가 아니라 항목 속성 — 눌리지 않는 바탕색 표시 */
+.tg-attr, .tg-attr:hover { background: var(--line); border-color: var(--line); color: var(--fg); }
+.tools { font-size: 13px; color: var(--fg-soft); margin: 0 0 10px; }
+.tools span { font-weight: 600; margin-right: 4px; }
 
 .rels { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
 .rel {

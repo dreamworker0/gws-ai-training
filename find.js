@@ -4,8 +4,12 @@
 
    · buildIndex()  — 항목·슬라이드·영상·문서·강의 정리를 한 색인으로
    · search(q)     — 갈래별로 묶어 돌려줍니다
-   · relatedItems()— 태그가 겹치는 항목 (많이 겹칠수록 위로)
-   · graphSVG()    — 태그와 항목을 잇는 관계도 (외부 라이브러리 없음)
+   · relatedItems()— 다루는 개념이 겹치는 항목 (많이 겹칠수록 위로)
+   · graphSVG()    — 개념·하는 일과 항목을 잇는 관계도 (외부 라이브러리 없음)
+
+   항목의 tags 는 개념 사전(ONTOLOGY, smartwork/ontology/concepts.json) 의 id 입니다.
+   화면에는 이름을 보여 줍니다. 「태그로 찾기」는 개념·대상·도구 이름과 「기초」·「사례」를
+   한데 모아 고릅니다. 관계도에는 개념·하는 일만 나옵니다(대상·도구는 빠짐).
    ================================================================== */
 
 var Find = (function () {
@@ -17,6 +21,48 @@ var Find = (function () {
     });
   }
   function norm(s) { return String(s).toLowerCase().replace(/\s+/g, ""); }
+
+  /* ── 개념 사전 ────────────────────────────────── */
+  var ONTO = (typeof ONTOLOGY !== "undefined") ? ONTOLOGY : { concepts: {}, tools: {} };
+  var GRAPH_KINDS = { concept: 1, activity: 1 };
+
+  function conceptName(id) { var c = ONTO.concepts[id]; return c ? c.name : id; }
+  function toolName(id) { var t = ONTO.tools[id]; return t ? (t.name || t) : id; }
+  /* 화면에 보일 개념 이름들 (항목이 다루는 것) */
+  function conceptNames(it) { return (it.tags || []).map(conceptName); }
+  function toolNames(it) { return (it.tools || []).map(toolName); }
+  /* 관계도에 나올 개념 id — 개념·하는 일만 */
+  function graphIds(it) {
+    return (it.tags || []).filter(function (id) {
+      var c = ONTO.concepts[id];
+      return c && GRAPH_KINDS[c.kind];
+    });
+  }
+  /* 「태그로 찾기」에서 고를 수 있는 이름들: 개념·대상 + 도구 + 기초·사례 */
+  function facets(it) {
+    var f = conceptNames(it).concat(toolNames(it));
+    if (it.level) f.push(it.level);
+    if (it.format) f.push(it.format);
+    return f;
+  }
+  /* 검색어로 걸리게 할 말: 개념 이름 + 다른 이름 + 항목별 keywords(옛 태그) + 도구(+도구 absorbs).
+     keywords 는 화면에 안 보이고 그 항목 검색에만 씁니다 — 「회의」로 찾으면 구글 미트.
+     개념의 absorbs 는 쓰지 않습니다(같은 개념 항목 전부가 걸려 너무 넓음, 12-02 사용자님 결정). */
+  function searchWords(it) {
+    var w = [];
+    (it.tags || []).forEach(function (id) {
+      var c = ONTO.concepts[id];
+      if (c) w = w.concat([c.name], c.aliases || []);
+    });
+    (it.tools || []).forEach(function (id) {
+      var t = ONTO.tools[id];
+      if (t) w = w.concat([t.name || t], t.absorbs || []);
+    });
+    w = w.concat(it.keywords || []);
+    if (it.level) w.push(it.level);
+    if (it.format) w.push(it.format);
+    return w;
+  }
 
   /* ── 색인 ─────────────────────────────────────── */
   var INDEX = [];
@@ -34,14 +80,14 @@ var Find = (function () {
     if (INDEX.length) return INDEX;
 
     CURRICULUM.forEach(function (it) {
-      var body = it.blurb + " " + (it.tags || []).join(" ");
+      var body = it.blurb + " " + searchWords(it).join(" ");
       (it.lesson || []).forEach(function (l) {
         body += " " + l.h + " " + l.p + " " + (l.after || "") + " " + (l.said || "");
       });
       (it.notes || []).forEach(function (n) { body += " " + n; });
       var g = GROUP_OF[it.id];
       push("항목", it.title,
-           (g ? g.title + " · " : "") + (it.tags || []).join(" · "),
+           (g ? g.title + " · " : "") + conceptNames(it).join(" · "),
            "#" + it.id, body + " " + (g ? g.title : ""));
 
       (it.videos || []).forEach(function (v) {
@@ -86,7 +132,7 @@ var Find = (function () {
     return CURRICULUM
       .filter(function (o) { return o.id !== it.id; })
       .map(function (o) {
-        var shared = (o.tags || []).filter(function (t) { return mine.indexOf(t) > -1; });
+        var shared = (o.tags || []).filter(function (t) { return mine.indexOf(t) > -1; }).map(conceptName);
         return { it: o, shared: shared };
       })
       .filter(function (r) { return r.shared.length > 0; })
@@ -98,7 +144,8 @@ var Find = (function () {
   function tagMatches(picked) {
     if (!picked || !picked.length) return [];
     return CURRICULUM.filter(function (it) {
-      return picked.every(function (tag) { return (it.tags || []).indexOf(tag) > -1; });
+      var mine = facets(it);
+      return picked.every(function (tag) { return mine.indexOf(tag) > -1; });
     });
   }
 
@@ -106,7 +153,7 @@ var Find = (function () {
     picked = picked || [];
     var counts = {};
     CURRICULUM.forEach(function (it) {
-      (it.tags || []).forEach(function (tag) { counts[tag] = (counts[tag] || 0) + 1; });
+      facets(it).forEach(function (tag) { counts[tag] = (counts[tag] || 0) + 1; });
     });
     var current = tagMatches(picked);
     var key = norm(query || "");
@@ -118,7 +165,7 @@ var Find = (function () {
           tag: tag, count: counts[tag], selected: selected,
           disabled: !selected && (picked.length >= 3 ||
             (picked.length > 0 && !current.some(function (it) {
-              return (it.tags || []).indexOf(tag) > -1;
+              return facets(it).indexOf(tag) > -1;
             }))),
         };
       })
@@ -150,16 +197,17 @@ var Find = (function () {
     minUse = minUse || 2;
     var use = {};
     CURRICULUM.forEach(function (it) {
-      (it.tags || []).forEach(function (t) { use[t] = (use[t] || 0) + 1; });
+      graphIds(it).forEach(function (t) { use[t] = (use[t] || 0) + 1; });
     });
-    /* 「기초」는 난이도이지 항목 사이의 관계를 나타내는 주제가 아닙니다. */
+    /* 개념·하는 일만 — 대상·도구·「기초」(level)·「사례」(format)는 관계 주제가 아닙니다. */
     return Object.keys(use)
-      .filter(function (t) { return use[t] >= minUse && t !== "기초"; })
+      .filter(function (t) { return use[t] >= minUse; })
       .sort(function (a, b) { return use[b] - use[a]; })
-      .map(function (tag) {
+      .map(function (id) {
         return {
-          tag: tag,
-          items: CURRICULUM.filter(function (it) { return (it.tags || []).indexOf(tag) > -1; })
+          id: id,
+          tag: conceptName(id),
+          items: CURRICULUM.filter(function (it) { return graphIds(it).indexOf(id) > -1; })
             .map(function (it) {
               var group = GROUP_OF[it.id] || {};
               return { id: it.id, title: it.title, group: group.title || "" };
@@ -201,7 +249,7 @@ var Find = (function () {
     });
 
     CURRICULUM.forEach(function (it) {
-      var mine = (it.tags || []).filter(function (t) { return tags.indexOf(t) > -1; });
+      var mine = graphIds(it).map(conceptName).filter(function (t) { return tags.indexOf(t) > -1; });
       if (!mine.length) return;
       var sx = 0, sy = 0;
       mine.forEach(function (t) {
@@ -326,6 +374,7 @@ var Find = (function () {
   }
 
   return { buildIndex: buildIndex, search: search, relatedItems: relatedItems,
+           conceptNames: conceptNames, toolNames: toolNames,
            tagMatches: tagMatches, tagOptions: tagOptions, toggleTag: toggleTag,
            graphTopics: graphTopics, graphListHTML: graphListHTML, graphSVG: graphSVG };
 })();

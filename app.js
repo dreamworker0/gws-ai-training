@@ -421,10 +421,19 @@
     if (g) h += '<p class="kicker">' + esc(g.title) + "</p>";
     h += "<h2 class='item-title'>" + esc(it.title) + "</h2>";
     h += '<p class="lede">' + esc(it.blurb) + "</p>";
-    if (it.tags && it.tags.length) {
-      h += '<p class="tags">' + it.tags.map(function (t) {
+    /* 다루는 개념(개념 사전 id → 이름) + 기초·사례 표시, 그 아래 「사용하는 도구」 (2026-12-02 온톨로지 1단계) */
+    var marks = [it.level, it.format].filter(Boolean);
+    var cnames = Find.conceptNames(it);
+    if (cnames.length || marks.length) {
+      h += '<p class="tags">' + marks.map(function (t) {
+        return '<span class="tg tg-attr">' + esc(t) + "</span>";
+      }).join("") + cnames.map(function (t) {
         return '<a class="tg" href="#graph">' + esc(t) + "</a>";
       }).join("") + "</p>";
+    }
+    var tnames = Find.toolNames(it);
+    if (tnames.length) {
+      h += '<p class="tools"><span>사용하는 도구</span> ' + tnames.map(esc).join(" · ") + "</p>";
     }
 
     /* 그림·실습 페이지 — 항목 맨 위에 크게 (2026-11-13 「여기까지 왔는데 어디로 가야 하는 거야?」: 공식 문서 맨 아래엔 안 보였다) */

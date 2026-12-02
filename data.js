@@ -948,6 +948,73 @@ const CONNECT_SVG = `
            "check"  = 강사님 확인이 필요한 항목
    =================================================================== */
 
+/* ONTOLOGY:BEGIN — smartwork/ontology/sync_site.py 가 concepts.json 에서 만든다. 손으로 고치지 말 것. */
+const ONTOLOGY = {
+  version: "1.0",
+  /* kind: concept 개념 · activity 하는 일 (관계도에 나온다) · audience 대상 (걸러보기만)
+     개념의 absorbs 는 기록용이라 싣지 않는다. 옛 태그 검색어는 항목별 keywords 로 (12-02 사용자님 결정)
+     도구 absorbs 는 검색어로만 쓴다(화면에는 안 보임) */
+  concepts: {
+    "smartwork": { name: "스마트워크 전환", kind: "concept", aliases: ["DX·AX 전환", "일하는 방식 바꾸기"] },
+    "account-security": { name: "계정·보안", kind: "concept", aliases: ["계정과 보안"] },
+    "admin": { name: "관리자 설정", kind: "concept", aliases: ["관리"] },
+    "cloud": { name: "클라우드", kind: "concept", aliases: [] },
+    "data": { name: "데이터", kind: "concept", aliases: [] },
+    "database": { name: "데이터베이스", kind: "concept", aliases: [] },
+    "ai-agent": { name: "AI 에이전트", kind: "concept", aliases: ["에이전트", "에이전틱 AI"] },
+    "api": { name: "API", kind: "concept", aliases: [] },
+    "cli": { name: "CLI", kind: "concept", aliases: ["명령줄"] },
+    "collaboration": { name: "협업", kind: "activity", aliases: [] },
+    "records": { name: "자료 관리", kind: "activity", aliases: ["자료관리"] },
+    "automation": { name: "자동화", kind: "activity", aliases: [] },
+    "app-building": { name: "앱 만들기", kind: "activity", aliases: ["바이브 코딩"] },
+    "deploy": { name: "배포", kind: "activity", aliases: ["공개하기", "호스팅"] },
+    "email": { name: "메일", kind: "activity", aliases: [] },
+    "documents": { name: "문서 작업", kind: "activity", aliases: ["문서"] },
+    "scheduling": { name: "일정 관리", kind: "activity", aliases: ["일정"] },
+    "content": { name: "알리기·콘텐츠", kind: "activity", aliases: ["콘텐츠"] },
+    "fieldwork": { name: "현장 업무", kind: "activity", aliases: ["현장"] },
+    "leaders": { name: "기관장", kind: "audience", aliases: ["관리자급"] },
+    "nonprofit": { name: "비영리단체", kind: "audience", aliases: ["비영리"] },
+    "disability-day": { name: "장애인 주간활동", kind: "audience", aliases: [] },
+  },
+  tools: {
+    "gws": { name: "구글 워크스페이스", absorbs: [] },
+    "chrome": { name: "크롬 브라우저", absorbs: [] },
+    "drive": { name: "구글 드라이브", absorbs: [] },
+    "docs": { name: "구글 문서", absorbs: [] },
+    "sheets": { name: "구글 스프레드시트", absorbs: ["스프레드시트"] },
+    "calendar": { name: "구글 캘린더", absorbs: [] },
+    "gmail": { name: "지메일", absorbs: [] },
+    "meet": { name: "구글 미트", absorbs: [] },
+    "keep": { name: "구글 킵", absorbs: [] },
+    "maps": { name: "구글 지도", absorbs: ["지도"] },
+    "photos": { name: "구글 포토", absorbs: [] },
+    "forms": { name: "구글 설문지", absorbs: [] },
+    "sites": { name: "구글 사이트 도구", absorbs: [] },
+    "vids": { name: "구글 비즈(Vids)", absorbs: [] },
+    "admin-console": { name: "관리 콘솔", absorbs: [] },
+    "gcpw": { name: "GCPW", absorbs: [] },
+    "chromeos-flex": { name: "ChromeOS Flex", absorbs: [] },
+    "slack": { name: "슬랙", absorbs: [] },
+    "apps-script": { name: "앱스 스크립트", absorbs: ["앱스스크립트"] },
+    "clasp": { name: "CLASP", absorbs: [] },
+    "antigravity": { name: "안티그래비티", absorbs: [] },
+    "gws-cli": { name: "Google Workspace CLI", absorbs: [] },
+    "ai-studio": { name: "구글 AI 스튜디오", absorbs: [] },
+    "github": { name: "깃허브", absorbs: ["깃허브"] },
+    "vercel": { name: "버셀", absorbs: [] },
+    "firebase": { name: "파이어베이스", absorbs: [] },
+    "supabase": { name: "수파베이스", absorbs: [] },
+    "chatgpt-sites": { name: "ChatGPT Sites", absorbs: [] },
+    "claude": { name: "클로드", absorbs: [] },
+    "codex": { name: "코덱스", absorbs: [] },
+    "aside": { name: "어사이드(Aside)", absorbs: [] },
+    "hwp": { name: "한글(hwp·hwpx)", absorbs: ["한글"] },
+  },
+};
+/* ONTOLOGY:END */
+
 const CURRICULUM = [
   /* ---------- 먼저 보기 : 무엇을 만들 수 있나 ---------- */
   {
@@ -956,7 +1023,9 @@ const CURRICULUM = [
     pages: [
       { main: true, k: "그림·실습으로 보기", t: "자료를 잇고, 일하는 방식을 바꾸다.", d: "어떤 AI를 쓸지 고민하기 전에, 우리의 자료와 일부터 살펴봅니다. 직원부터 기관장까지 함께 읽는 3년 전환 전략.", u: "guides/dxax.html" },
     ],
-    tags: ["전략", "기관장", "개인정보", "AI", "로드맵"],
+    tags: ["smartwork", "account-security", "leaders"],
+    tools: [],
+    keywords: ["전략", "개인정보", "AI", "로드맵"],
     blurb: "기관장·중간관리자를 위한 3년 전환 전략. 무엇을 결정하고, 어디서부터 시작하는가.",
 
     /* lesson — 전략서(초안)의 요지. 원문은 아래 docs 링크. 주제는 ITEM_TOPICS.dxax 와 같습니다. */
@@ -1018,7 +1087,10 @@ const CURRICULUM = [
     pages: [
       { main: true, k: "그림·실습으로 보기", t: "무엇을 만들 수 있나 우리의 일에서 시작하는 변화", d: "다른 현장에서 이미 만들어 쓰고 있는 것들. 배우기 전에 먼저 보십시오. 우리 기관에 꼭 맞는 도구도, 우리가 쌓는 기록에서 시작됩니다.", u: "guides/s01.html" },
     ],
-    tags: ["사례", "자동화", "데이터", "동기부여"],
+    tags: ["automation", "data", "smartwork"],
+    tools: [],
+    format: "사례",
+    keywords: ["동기부여"],
     blurb: "다른 기관이 이미 만들어 쓰고 있는 것들. 배우기 전에 먼저 보십시오.",
     lesson: [
       {
@@ -1060,7 +1132,10 @@ const CURRICULUM = [
     pages: [
       { main: true, k: "그림·실습으로 보기", t: "우리 기관의 첫 계정, 차근차근 시작해요.", d: "기관 계정이 아직 없다면 구글 비영리단체 프로그램 가입과 인증이 출발점입니다. 비영리단체 인증을 받은 다음, 워크스페이스를 별도로 활성화합니다.", u: "guides/a00.html" },
     ],
-    tags: ["가입", "비영리", "계정·보안", "기초"],
+    tags: ["account-security", "nonprofit"],
+    tools: ["gws"],
+    level: "기초",
+    keywords: ["가입"],
     blurb: "비영리단체용 Google Workspace를 신청하고 기관 계정을 만드는 순서를 안내합니다.",
     lesson: [
       {
@@ -1094,7 +1169,9 @@ const CURRICULUM = [
     pages: [
       { main: true, k: "그림·실습으로 보기", t: "스마트워크란 무엇인가요? 일의 자리를 넓히는 일.", d: "시간과 공간의 선택권, 그리고 연결의 세 단계. 사회복지 현장에서 함께 일하는 방식을 천천히 다시 살펴봅니다.", u: "guides/a01.html" },
     ],
-    tags: ["기초", "협업", "클라우드"],
+    tags: ["collaboration", "cloud", "smartwork"],
+    tools: [],
+    level: "기초",
     blurb: "왜 이 교육을 하는지부터. 시간과 공간의 선택권, 그리고 연결의 세 단계.",
 
     /* lesson — 강의 녹음에서 옮긴 내용.
@@ -1153,7 +1230,9 @@ const CURRICULUM = [
     pages: [
       { main: true, k: "그림·실습으로 보기", t: "일하는 계정과 나의 일상 사이, 창 하나의 거리.", d: "도구를 배우기 전에, 일할 자리를 먼저 정리합니다. 개인 계정과 기관 계정을 나누는 작은 준비가 내 자료와 기관의 업무, 쉬는 시간을 지켜 줍니다.", u: "guides/setup.html" },
     ],
-    tags: ["계정·보안", "기초"],
+    tags: ["account-security"],
+    tools: ["chrome"],
+    level: "기초",
     blurb: "개인 계정과 기관 계정을 갈라 놓는 일. 교육 첫날 가장 많이 막히는 자리입니다.",
 
     lesson: [
@@ -1199,7 +1278,9 @@ const CURRICULUM = [
     pages: [
       { main: true, k: "그림·실습으로 보기", t: "익숙한 탐색기에서, 함께 쓰는 드라이브로.", d: "내 컴퓨터의 파일을 기관의 자산으로 이어 주는 방법. 공유 드라이브부터 설치, 동기화, 복구까지 천천히 읽고, 직접 눌러 보며 익혀 보세요.", u: "guides/a02.html" },
     ],
-    tags: ["클라우드", "자료관리", "협업", "기초"],
+    tags: ["cloud", "records", "collaboration"],
+    tools: ["drive"],
+    level: "기초",
     blurb: "내 PC 탐색기에서 바로 구글 드라이브를 쓰는 방법. 공유 드라이브가 핵심입니다.",
     lesson: [
       {
@@ -1290,7 +1371,9 @@ const CURRICULUM = [
     pages: [
       { main: true, k: "그림·실습으로 보기", t: "함께 쓰는 문서, 함께 하는 일.", d: "파일을 주고받는 일에서, 원본 하나를 함께 쓰는 일로. 자동 저장부터 안전한 공유까지, 우리의 업무를 조금 더 가볍게 바꾸어 보세요.", u: "guides/a03.html" },
     ],
-    tags: ["문서", "협업", "기초"],
+    tags: ["documents", "collaboration"],
+    tools: ["docs"],
+    level: "기초",
     blurb: "문서·스프레드시트·프레젠테이션을 여럿이 동시에 고치는 방법.",
     lesson: [
       {
@@ -1397,7 +1480,8 @@ const CURRICULUM = [
   {
     id: "m-rhwp", title: "rhwp studio : 구글 드라이브의 hwp, hwpx를 바로 수정, 저장하는 프로그램", status: "ready",
     short: "rhwp studio",
-    tags: ["문서", "한글", "자료관리"],
+    tags: ["documents", "records"],
+    tools: ["drive", "hwp"],
     blurb: "드라이브에 올린 한글 파일을 내려받지 않고 그 자리에서 열어 고치고 저장합니다.",
     lesson: [
       {
@@ -1447,7 +1531,9 @@ const CURRICULUM = [
   {
     id: "m-vehicle", title: "사회복지기관, 비영리단체용 차량운행일지 프로그램", status: "ready",
     short: "차량운행일지",
-    tags: ["차량", "현장", "자료관리"],
+    tags: ["fieldwork", "records", "nonprofit"],
+    tools: [],
+    keywords: ["차량"],
     blurb: "종이 운행일지를 휴대폰으로. 사회복지기관·비영리단체에 무료로 제공합니다.",
     lesson: [
       {
@@ -1476,7 +1562,9 @@ const CURRICULUM = [
   {
     id: "m-daycare", title: "장애인 주간활동 관리 프로그램", status: "ready",
     short: "주간활동 관리",
-    tags: ["장애인 주간활동", "바우처", "자동화"],
+    tags: ["automation", "disability-day"],
+    tools: [],
+    keywords: ["바우처"],
     blurb: "활동 계획·기록지와 바우처 결제 내역을 자동으로 맞춰 봅니다. 장애인 주간활동서비스 기관용.",
     lesson: [
       {
@@ -1509,7 +1597,9 @@ const CURRICULUM = [
   {
     id: "m-gongmun", title: "자동 공문 대장 프로그램 (무료)", status: "ready",
     short: "자동 공문 대장",
-    tags: ["공문", "메일", "자동화", "스프레드시트"],
+    tags: ["documents", "email", "automation"],
+    tools: ["sheets", "gmail"],
+    keywords: ["공문"],
     blurb: "메일로 받은 공문을 스프레드시트 대장에 자동으로 적고, 첨부파일은 드라이브에 모읍니다.",
     lesson: [
       {
@@ -1548,7 +1638,9 @@ const CURRICULUM = [
     pages: [
       { main: true, k: "그림·실습으로 보기", t: "함께 일하는 시간을 정리합니다.", d: "나의 할 일부터 팀의 회의, 차량과 공간 예약까지. 구글 캘린더를 곁에 두고, 서로의 시간을 조금 더 편하게 맞춰 보세요.", u: "guides/a04.html" },
     ],
-    tags: ["일정", "협업", "기초"],
+    tags: ["scheduling", "collaboration"],
+    tools: ["calendar"],
+    level: "기초",
     blurb: "일정을 모두 캘린더에 올려 함께 보는 것. 회의실·차량 같은 리소스 예약도 여기서 합니다.",
     videos: [
       { t: "구글 캘린더로 일정 공유하기", id: "NUA4gALFzvU", date: "2025-11-08", channel: "CDL(디지털리터러시협회)" },
@@ -1610,7 +1702,9 @@ const CURRICULUM = [
     pages: [
       { main: true, k: "그림·실습으로 보기", t: "직원 크롬을 한 번에", d: "확장 프로그램 강제 설치 · 관리 북마크 · 관리자 보안을 그림과 함께 눌러 보며 익히는 한 쪽 페이지입니다. 설치 경로 따라가기, 설치 정책 비교, 확인 문제, 오늘의 과제까지.", u: "guides/chrome-once.html" },
     ],
-    tags: ["계정·보안", "관리", "기초"],
+    tags: ["account-security", "admin"],
+    tools: ["admin-console"],
+    level: "기초",
     blurb: "기관 계정 전체를 관리하는 곳. 강사님이 교육을 관리 콘솔 설정부터 시작하시는 이유입니다.",
     lesson: [
       {
@@ -1675,7 +1769,8 @@ const CURRICULUM = [
     pages: [
       { main: true, k: "그림·실습으로 보기", t: "보낸 메일이, 제대로 닿도록.", d: "“메일 보냈는데 못 받으셨다고요?” 우리 기관 메일의 신뢰를 지켜 주는 세 가지 설정을 차근차근 알아보겠습니다.", u: "guides/a05-mail.html" },
     ],
-    tags: ["계정·보안", "관리", "메일"],
+    tags: ["account-security", "admin", "email"],
+    tools: ["admin-console", "gmail"],
     blurb: "\"메일 보냈는데 못 받았대요\"를 막는 설정 세 가지. 관리자가 한 번만 해 두면 됩니다.",
     lesson: [
       {
@@ -1716,7 +1811,8 @@ const CURRICULUM = [
     pages: [
       { main: true, k: "그림·실습으로 보기", t: "기관 계정으로 여는 나의 업무 공간", d: "발표용·공용 컴퓨터를 켰는데, 크롬에 여러 직원의 계정이 줄줄이 남아 있던 적이 있으신가요?", u: "guides/a05-gcpw.html" },
     ],
-    tags: ["계정·보안", "관리"],
+    tags: ["account-security", "admin"],
+    tools: ["gcpw"],
     blurb: "사무실 PC에 구글 워크스페이스 계정으로 로그인합니다. 컴퓨터 계정과 기관 계정이 하나가 됩니다.",
     lesson: [
       {
@@ -1756,7 +1852,8 @@ const CURRICULUM = [
     pages: [
       { main: true, k: "그림·실습으로 보기", t: "오래된 PC에, 새로운 쓰임을.", d: "ChromeOS Flex는 가지고 계신 PC에 설치하는 무료 운영체제입니다. 운영체제란 컴퓨터를 켜고 프로그램을 움직이게 하는 기본 바탕입니다. 지금 쓰는 윈도우를 다른 바탕으로 바꾸는 일이라고 생각하시면 됩니다.", u: "guides/a05-flex.html" },
     ],
-    tags: ["관리", "계정·보안"],
+    tags: ["admin", "account-security"],
+    tools: ["chromeos-flex"],
     blurb: "느려서 쓰지 않던 PC에 무료 운영체제를 깔아, 기관 계정으로 관리하는 업무용 PC로 되살립니다.",
     lesson: [
       {
@@ -1793,7 +1890,10 @@ const CURRICULUM = [
   {
     id: "a06", title: "구글 킵", status: "ready",
     short: "구글 킵",
-    tags: ["메모", "현장", "기초"],
+    tags: ["records", "fieldwork"],
+    tools: ["keep"],
+    level: "기초",
+    keywords: ["메모"],
     blurb: "현장에서 떠오른 메모와 할 일을 놓치지 않고 PC까지 이어 쓰는 방법.",
     videos: [
       { t: "구글 킵 13가지 활용법", id: "UiCWrTGeDMo", date: "2026-01-02", channel: "디지털 한 스푼" },
@@ -1810,7 +1910,8 @@ const CURRICULUM = [
   {
     id: "a06-map", title: "구글 지도", status: "ready",
     short: "구글 지도",
-    tags: ["지도", "현장", "자료관리"],
+    tags: ["fieldwork", "records"],
+    tools: ["maps"],
     blurb: "기관과 이용자 위치를 내 지도에 모으고, 함께 관리하는 방법.",
     videos: [],
     docs: [
@@ -1821,7 +1922,10 @@ const CURRICULUM = [
   {
     id: "a07", title: "사이트 도구", status: "ready",
     short: "사이트 도구",
-    tags: ["웹사이트", "공유", "사례", "콘텐츠"],
+    tags: ["content"],
+    tools: ["sites"],
+    format: "사례",
+    keywords: ["웹사이트", "공유"],
     blurb: "코딩 없이 기관 홈페이지·내부 안내 페이지를 만드는 도구.",
     videos: [
       { t: "누구나 따라 만드는 Google Sites", id: "IllRuTgMqOY", date: "2025-03-30", channel: "G-CREATOR" },
@@ -1876,7 +1980,9 @@ const CURRICULUM = [
   {
     id: "a08", title: "구글 미트", status: "ready",
     short: "구글 미트",
-    tags: ["회의", "협업", "일정"],
+    tags: ["collaboration", "scheduling"],
+    tools: ["meet"],
+    keywords: ["회의"],
     blurb: "회의 링크를 만들고 화면을 공유하며 온라인 회의를 진행하는 방법.",
     lesson: [
       { h: "미트는 구글의 화상회의 도구입니다", p: "미트(Meet)는 '만나다(meeting)'에서 온 이름으로, 줌과 거의 같은 화상회의 도구입니다. 회의를 열고 링크를 나누어 주면 받은 사람이 그 링크로 들어와 함께 회의합니다. 드라이브의 「신규」에서 「즉석 회의」를 눌러도 바로 시작할 수 있습니다." },
@@ -1908,7 +2014,9 @@ const CURRICULUM = [
   {
     id: "a08-vids", title: "구글 비즈(Vids)", status: "ready",
     short: "구글 비즈",
-    tags: ["영상", "콘텐츠"],
+    tags: ["content"],
+    tools: ["vids"],
+    keywords: ["영상"],
     blurb: "AI로 대본과 장면을 구성해 기관 소개·교육 영상을 만드는 방법.",
     lesson: [
       { h: "비즈는 동영상 편집기입니다", p: "비즈(Vids)의 '비'는 비디오의 줄임말입니다. 드라이브에서 「신규」를 누르면 문서·시트·슬라이드·설문지와 나란히 있습니다. 템플릿을 하나 고르면 아래에 타임라인이 생기고, 장면을 넣어 가며 영상을 만듭니다." },
@@ -1936,7 +2044,9 @@ const CURRICULUM = [
   {
     id: "a09", title: "지메일", status: "ready",
     short: "지메일",
-    tags: ["메일", "자료관리", "기초"],
+    tags: ["email", "records"],
+    tools: ["gmail"],
+    level: "기초",
     blurb: "라벨과 필터로 받은편지함을 정리하는 법.",
     lesson: [
       {
@@ -1962,7 +2072,9 @@ const CURRICULUM = [
     pages: [
       { main: true, k: "그림·실습으로 보기", t: "구글 설문지, 받은 뒤의 일을 줄이는 방법", d: "만족도 조사, 프로그램 신청서, 내부 자료 취합까지. 질문을 조금만 다듬으면 응답은 정리된 자료가 됩니다. 처음부터 잘 받는 법을 함께 복습해 보세요.", u: "guides/a10.html" },
     ],
-    tags: ["데이터수집", "설문", "데이터"],
+    tags: ["data"],
+    tools: ["forms"],
+    keywords: ["데이터수집", "설문"],
     blurb: "만족도 조사·신청서·내부 취합. 응답이 바로 스프레드시트로 쌓입니다.",
     videos: [
       { t: "구글 설문지 AI 활용 가이드", id: "hpGZZPFp6OM", date: "2026-01-29", channel: "K에듀이노베이터" },
@@ -2027,7 +2139,9 @@ const CURRICULUM = [
   {
     id: "a11", title: "구글 포토", status: "ready",
     short: "포토",
-    tags: ["사진", "자료관리", "데이터"],
+    tags: ["records", "data"],
+    tools: ["photos"],
+    keywords: ["사진"],
     blurb: "행사 사진을 개인 휴대폰에 묵히지 않고 기관 자산으로 모으는 법.",
     lesson: [
       { h: "포토도 기관 저장 공간을 함께 씁니다", p: "관리 콘솔의 저장 용량 화면을 보면 드라이브·지메일·구글 포토가 기관 전체 용량을 나눠 쓰며 색깔별로 표시됩니다. 행사 사진을 개인 휴대폰에 묵히지 말고 기관 계정의 포토에 모으면, 담당자가 바뀌어도 사진이 기관에 남습니다." },
@@ -2045,7 +2159,9 @@ const CURRICULUM = [
     pages: [
       { main: true, k: "그림·실습으로 보기", t: "업무 대화가, 함께 쓰는 기록으로.", d: "개인 메신저에서 한 걸음 나와, 동료와 맥락을 나누는 방법을 익힙니다.", u: "guides/a12.html" },
     ],
-    tags: ["메신저", "협업", "계정·보안"],
+    tags: ["collaboration", "account-security"],
+    tools: ["slack"],
+    keywords: ["메신저"],
     blurb: "업무 연락을 개인 메신저에서 분리하는 일. 현장에서 가장 많이 찾으시는 주제입니다.",
     lesson: [
       {
@@ -2109,7 +2225,8 @@ const CURRICULUM = [
   {
     id: "b01", title: "구글 AI 스튜디오 바이브 코딩", status: "ready",
     short: "AI 스튜디오",
-    tags: ["앱 만들기"],
+    tags: ["app-building"],
+    tools: ["ai-studio"],
     blurb: "말로 설명하면 앱이 만들어집니다. 무료로 시작할 수 있는 입구입니다.",
     lesson: [
       {
@@ -2140,7 +2257,8 @@ const CURRICULUM = [
   {
     id: "b03-clasp", title: "앱스 스크립트 자동 배포 (안티그래비티·CLASP)", status: "ready",
     short: "앱스 스크립트 자동 배포",
-    tags: ["앱스스크립트", "앱 만들기", "자동화"],
+    tags: ["app-building", "automation", "deploy"],
+    tools: ["apps-script", "antigravity", "clasp"],
     blurb: "AI에게 묻고 복사해 붙여넣기를 그만둡니다. AI가 앱스 스크립트에 코드를 직접 올리고 배포까지 합니다.",
     lesson: [
       {
@@ -2177,7 +2295,9 @@ const CURRICULUM = [
   {
     id: "b00", title: "처음 듣는 개발 용어 — 깃허브·버셀·파이어베이스·API·CLI", status: "ready",
     short: "개발 용어 지도",
-    tags: ["앱 만들기", "깃허브", "기초"],
+    tags: ["app-building", "api", "cli"],
+    tools: ["github", "vercel", "firebase"],
+    level: "기초",
     blurb: "앱을 만들 때 처음 듣는 다섯 낱말이 서로 어떻게 이어지는지, 한 장의 지도로 먼저 봅니다.",
     lesson: [
       {
@@ -2201,7 +2321,8 @@ const CURRICULUM = [
   {
     id: "b00-pick", title: "업무용 앱, 어떤 도구로 만들까? — ChatGPT Sites·클로드 아티팩트·파이어베이스·앱스 스크립트·버셀·수파베이스", status: "ready",
     short: "앱 도구 고르기",
-    tags: ["앱 만들기", "배포", "데이터베이스", "계정·보안"],
+    tags: ["app-building", "deploy", "database", "account-security"],
+    tools: ["chatgpt-sites", "claude", "firebase", "apps-script", "vercel", "supabase"],
     blurb: "여섯 가지 도구를 같은 기준으로 놓고, 우리 기관에서 만들 앱마다 무엇이 맞는지 고릅니다. 퇴사·인수인계 대비까지.",
     lesson: [
       {
@@ -2222,7 +2343,8 @@ const CURRICULUM = [
   {
     id: "b02", title: "깃허브 + 버셀 배포", status: "ready",
     short: "깃허브 · 버셀",
-    tags: ["배포", "깃허브", "앱 만들기"],
+    tags: ["deploy", "app-building"],
+    tools: ["github", "vercel"],
     blurb: "만든 것을 남이 볼 수 있는 주소로 올리는 일. 지금 보고 계신 이 페이지도 이 방법으로 올라갑니다.",
     lesson: [
       {
@@ -2259,7 +2381,9 @@ const CURRICULUM = [
     pages: [
       { main: true, k: "그림·실습으로 보기", t: "기록이 쌓이면, 일이 가벼워집니다.", d: "데이터란 무엇인가 정형·반정형·비정형, 그리고 파일에서 데이터로. 익숙한 기록을 다시 쓰는 일에서 벗어나, 쌓인 기록이 일을 돕게 만드는 방법을 살펴봅니다.", u: "guides/b12.html" },
     ],
-    tags: ["데이터", "스프레드시트", "기초"],
+    tags: ["data"],
+    tools: ["sheets"],
+    level: "기초",
     blurb: "정형·반정형·비정형. 파일로 쌓을 것인가, 데이터로 쌓을 것인가.",
     lesson: [
       {
@@ -2303,7 +2427,8 @@ const CURRICULUM = [
     pages: [
       { main: true, k: "그림·실습으로 보기", t: "시트에서 시작하는 작은 자동화", d: "매번 손으로 하던 일을, 버튼 한 번으로. 함수 하나에서 우리 업무에 맞는 앱까지, 강의의 흐름을 천천히 다시 따라가 보세요.", u: "guides/b03.html" },
     ],
-    tags: ["스프레드시트", "데이터", "자동화", "앱스스크립트"],
+    tags: ["data", "automation"],
+    tools: ["sheets", "apps-script"],
     blurb: "시트가 곧 데이터베이스입니다. 앱스 스크립트를 붙이면 그 자리에서 자동화가 됩니다.",
     lesson: [
       {
@@ -2387,7 +2512,9 @@ const CURRICULUM = [
     pages: [
       { main: true, k: "그림·실습으로 보기", t: "데이터로 말하기 분석과 시각화", d: "모은 데이터로 설득하는 법. 숫자를 그림으로 바꾸면, 사람이 움직입니다. 표 한 장에서 시작해 다음 행동을 정하는 화면까지, 차근차근 함께 복습해 보세요.", u: "guides/b13.html" },
     ],
-    tags: ["데이터", "시각화", "보고"],
+    tags: ["data"],
+    tools: ["sheets"],
+    keywords: ["시각화", "보고"],
     blurb: "모은 데이터로 설득하는 법. 숫자를 그림으로 바꾸면 사람이 움직입니다.",
     lesson: [
       {
@@ -2442,7 +2569,8 @@ const CURRICULUM = [
     pages: [
       { main: true, k: "그림·실습으로 보기", t: "묻는 인공지능에서, 함께 일하는 동료로", d: "파일을 만들고, 자료를 합치고, 우리 양식에 맞춰 문서를 쓰는 일까지. 코덱스와 클로드를 실무에 연결하는 방법을 천천히 복습해 보세요.", u: "guides/b04.html" },
     ],
-    tags: ["에이전트", "앱 만들기"],
+    tags: ["ai-agent", "app-building"],
+    tools: ["codex", "claude"],
     blurb: "지시를 내리면 스스로 일하는 도구. 비개발자도 쓸 수 있습니다.",
     lesson: [
       {
@@ -2574,7 +2702,9 @@ const CURRICULUM = [
     pages: [
       { main: true, k: "그림·실습으로 보기", t: "말로 부탁하고, 화면에서 확인해요.", d: "어사이드와 함께 배우는 AI 브라우저. 시트에 표를 채우고, 문서 형식을 바꾸는 일까지. 낯선 기능도 한 단계씩, 내 속도로 익혀 보세요.", u: "guides/b04-aside.html" },
     ],
-    tags: ["에이전트", "브라우저", "자동화"],
+    tags: ["ai-agent", "automation"],
+    tools: ["aside"],
+    keywords: ["브라우저"],
     blurb: "말로 시키면 AI가 화면을 직접 누르고 입력하는 브라우저. 시트 작업·파일 변환까지.",
     videos: [],
     docs: [],
@@ -2612,7 +2742,8 @@ const CURRICULUM = [
   {
     id: "b05", title: "업무 자동화", status: "ready",
     short: "업무 자동화",
-    tags: ["자동화", "앱스스크립트", "에이전트"],
+    tags: ["automation", "ai-agent"],
+    tools: ["apps-script"],
     blurb: "매달 손으로 하던 일을 한 번 만들어 두고 쓰는 일. 강사님 현장 시연이 중심입니다.",
     lesson: [
       {
@@ -2639,7 +2770,8 @@ const CURRICULUM = [
   {
     id: "b06", title: "바이브 코딩 1 (파이어베이스)", status: "ready",
     short: "파이어베이스",
-    tags: ["앱 만들기", "데이터베이스"],
+    tags: ["app-building", "database"],
+    tools: ["firebase"],
     blurb: "데이터가 쌓이는 앱을 만드는 단계. 로그인·저장이 되는 진짜 앱입니다.",
     lesson: [
       {
@@ -2674,7 +2806,9 @@ const CURRICULUM = [
   {
     id: "b06-sec", title: "만든 앱, 내놓기 전 보안 점검", status: "ready",
     short: "앱 보안 점검",
-    tags: ["보안", "계정·보안", "앱 만들기", "앱스스크립트"],
+    tags: ["account-security", "app-building"],
+    tools: ["apps-script"],
+    keywords: ["보안"],
     blurb: "바이브 코딩으로 만든 앱을 직원·이용자에게 내놓기 전에 확인할 것. 앱스 스크립트·파이어베이스 모두 해당합니다.",
     lesson: [
       {
@@ -2708,7 +2842,8 @@ const CURRICULUM = [
   {
     id: "b07", title: "바이브 코딩 2 (API 사용)", status: "own",
     short: "API",
-    tags: ["API", "앱 만들기"],
+    tags: ["api", "app-building"],
+    tools: [],
     blurb: "다른 서비스와 주고받게 만드는 단계. 강사님 실습 중심 회차입니다.",
     lesson: [
       { h: "API는 '연결 도구'입니다", p: "API는 내가 만든 앱과 바깥의 정보·기능을 이어 주는 통로입니다. 나라가 공개한 공휴일 정보를 API로 이으면 앱 달력에 쉬는 날이 저절로 들어오고, 지도 서비스의 API를 이으면 목적지까지 거리와 시간이 나옵니다." },
@@ -2731,7 +2866,8 @@ const CURRICULUM = [
   {
     id: "b08", title: "멀티 에이전트 만들기", status: "ready",
     short: "멀티 에이전트",
-    tags: ["에이전트", "자동화"],
+    tags: ["ai-agent", "automation"],
+    tools: [],
     blurb: "일을 나눠 맡는 여러 에이전트를 두는 방법.",
     lesson: [
       { h: "멀티 에이전트란", p: "'멀티'는 여러 개, '에이전트'는 시키는 일을 해내는 인공지능 비서입니다. 멀티 에이전트는 여러 인공지능 비서를 두고 함께 일하게 하는 방식입니다." },
@@ -2754,7 +2890,8 @@ const CURRICULUM = [
   {
     id: "b09", title: "Google Workspace CLI 배우기", status: "own",
     short: "Workspace CLI",
-    tags: ["CLI", "앱스스크립트", "배포", "에이전트"],
+    tags: ["cli", "deploy", "ai-agent"],
+    tools: ["gws-cli", "apps-script"],
     blurb: "명령어로 워크스페이스를 다루는 단계. 강사님 고유 커리큘럼이라 현장 실습으로만 배웁니다.",
     lesson: [
       { h: "CLI는 글자로 컴퓨터를 쓰는 방식입니다", p: "CLI(커맨드 라인 인터페이스)는 예전 도스처럼 까만 화면에 글자를 입력해 컴퓨터를 쓰는 방식입니다. 인공지능 프로그램도 이 화면에서 실행해 대화할 수 있습니다." },
@@ -2771,7 +2908,9 @@ const CURRICULUM = [
   {
     id: "b10", title: "에이전틱 AI 서버 만들기", status: "own",
     short: "에이전틱 서버",
-    tags: ["에이전트", "서버", "계정·보안"],
+    tags: ["ai-agent", "deploy", "account-security"],
+    tools: [],
+    keywords: ["서버"],
     blurb: "내 기관 안에서 도는 에이전트를 세우는 단계. 강사님 고유 커리큘럼입니다.",
     lesson: [
       { h: "왜 늘 켜진 컴퓨터가 필요한가", p: "아침 7시에 일정을 알려 주거나 밤에 일을 처리하게 하려면, 인공지능이 사는 컴퓨터가 그 시간에 켜져 있어야 합니다. 컴퓨터가 그 시간을 기다렸다가 일을 하는 구조이고, 이런 컴퓨터를 서버라고 부릅니다." },
@@ -2792,7 +2931,8 @@ const CURRICULUM = [
   {
     id: "b11", title: "나만의 외장 두뇌 만들기", status: "own",
     short: "외장 두뇌",
-    tags: ["에이전트", "자동화"],
+    tags: ["ai-agent", "automation"],
+    tools: [],
     blurb: "내 일을 기억하는 비서를 두는 마지막 단계. 강사님 고유 커리큘럼입니다.",
     lesson: [
       { h: "종이가 아니라 '지식 체계'를 위한 문서", p: "문서 프로그램에는 세 갈래가 있습니다. 종이 인쇄용(한글), 종이와 화면 모두를 위한 '양다리 전략'(구글 문서), 그리고 종이와 상관없는 노션·옵시디언입니다. 세 번째는 인쇄가 아니라 문서들로 지식 체계를 만드는 것이 목적입니다." },
