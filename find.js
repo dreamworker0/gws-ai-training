@@ -69,6 +69,7 @@ var Find = (function () {
 
   function push(kind, label, sub, hash, text) {
     INDEX.push({ kind: kind, label: label, sub: sub, hash: hash, hay: norm(label + " " + sub + " " + (text || "")) });
+    return INDEX[INDEX.length - 1];
   }
 
   var GROUP_OF = {};
@@ -98,6 +99,17 @@ var Find = (function () {
       });
     });
 
+    /* 그림·실습 페이지 본문 — 소제목 단위(guide-index.js, 커밋 때 자동 생성).
+       누르면 그 항목을 열고 해당 소제목으로 내려갑니다(#a09?sec=cc-bcc). */
+    if (typeof GUIDE_INDEX !== "undefined") {
+      GUIDE_INDEX.forEach(function (r) {
+        var it = CURRICULUM.filter(function (c) { return c.id === r[0]; })[0];
+        if (!it) return;
+        var e = push("본문", r[2], it.title, "#" + r[0] + "?sec=" + encodeURIComponent(r[1]), r[3]);
+        e.body = r[3];
+      });
+    }
+
     /* 슬라이드 — 제목이 붙은 것만 (그림뿐인 쪽은 찾을 말이 없습니다) */
     Object.keys(SLIDE_TITLES).forEach(function (ref) {
       var p = ref.split(":");
@@ -118,11 +130,27 @@ var Find = (function () {
       var e = INDEX[i];
       var at = e.hay.indexOf(k);
       if (at < 0) continue;
-      /* 제목 앞쪽에 걸린 것을 위로 */
-      hit.push({ e: e, score: (norm(e.label).indexOf(k) === 0 ? 0 : 1) * 1000 + at });
+      /* 제목 앞쪽에 걸린 것을 위로. 본문에서만 걸린 것은 제목·항목 결과 뒤로 */
+      var inLabel = norm(e.label).indexOf(k);
+      var score = (inLabel === 0 ? 0 : 1) * 1000 + at;
+      if (e.kind === "본문" && inLabel < 0) score = 5000 + Math.min(at, 4000);
+      hit.push({ e: e, score: score });
     }
     hit.sort(function (a, b) { return a.score - b.score; });
-    return hit.slice(0, 40).map(function (h) { return h.e; });
+    return hit.slice(0, 40).map(function (h) {
+      if (h.e.kind !== "본문" || !h.e.body) return h.e;
+      /* 본문 결과에는 걸린 말 주변 한 토막을 보여 줍니다 */
+      return { kind: h.e.kind, label: h.e.label, hash: h.e.hash, sub: h.e.sub + " — " + snippet(h.e.body, q) };
+    });
+  }
+
+  function snippet(body, q) {
+    var words = String(q).trim().split(/\s+/);
+    var i = -1;
+    for (var w = 0; w < words.length && i < 0; w++) i = body.toLowerCase().indexOf(words[w].toLowerCase());
+    if (i < 0) return body.slice(0, 50) + "…";
+    var s = Math.max(0, i - 20);
+    return (s > 0 ? "…" : "") + body.slice(s, i + 40) + (i + 40 < body.length ? "…" : "");
   }
 
   /* ── 관련 항목 ────────────────────────────────── */

@@ -377,6 +377,23 @@
     }
   });
 
+  /* 본문 검색 결과로 들어왔을 때 — 안 페이지가 다 그려지고 높이가 맞춰진 뒤 그 소제목으로 */
+  function scrollGuideTo(sec) {
+    var f = document.querySelector(".guide-frame");
+    if (!f) return;
+    var tries = 0;
+    (function go() {
+      var doc = null;
+      try { doc = f.contentDocument; } catch (e) {}
+      var el = doc && doc.readyState === "complete" ? doc.getElementById(sec) : null;
+      if (!el) { if (++tries < 40) setTimeout(go, 150); return; }
+      setTimeout(function () {
+        var top = f.getBoundingClientRect().top + window.scrollY + el.getBoundingClientRect().top - 72;
+        window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      }, 250);
+    })();
+  }
+
   /* 주제 바로가기 — 주소(#)를 바꾸지 않고 그 자리로만 내려간다(주소는 항목 라우팅에 쓰인다). */
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest(".topic-jump");
@@ -820,6 +837,10 @@
     closeMobilePanels();
     var raw = location.hash.replace(/^#/, "");
     if (!raw) { showHome(); return; }
+    /* #a09?sec=cc-bcc — 본문 검색 결과: 항목을 열고 그 소제목으로 내려갑니다 */
+    var sec = null;
+    var si = raw.indexOf("?sec=");
+    if (si > -1) { sec = decodeURIComponent(raw.slice(si + 5)); raw = raw.slice(0, si); }
     var candidate = raw.split("?from=")[0];
     var kind = ArchiveUI.routeKind(candidate,
       new Set(CURRICULUM.map(function (item) { return item.id; })),
@@ -882,7 +903,7 @@
 
     /* #a01 — 목차 항목 */
     var it = findItem(raw);
-    if (it) { showItem(it); return; }
+    if (it) { showItem(it); if (sec) scrollGuideTo(sec); return; }
 
     showNotFound();
   }
@@ -926,7 +947,7 @@
 
   /* ── 찾기 ───────────────────────────────────────── */
   var qEl = $("q"), qRes = $("qres"), qStatus = $("qstatus");
-  var KINDS = { "항목": "k-item", "자료": "k-slide", "영상": "k-vid", "문서": "k-doc" };
+  var KINDS = { "항목": "k-item", "자료": "k-slide", "영상": "k-vid", "문서": "k-doc", "본문": "k-body" };
   var searchHits = [], activeSearchIndex = -1;
 
   function closeSearch(clearValue) {

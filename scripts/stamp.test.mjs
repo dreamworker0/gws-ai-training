@@ -5,12 +5,12 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const assets = ["style.css", "data.js", "find.js", "ui-state.js", "app.js"];
+const assets = ["style.css", "data.js", "guide-index.js", "find.js", "ui-state.js", "app.js"];
 const hash = createHash("sha1");
 for (const asset of assets) hash.update(readFileSync(join(root, asset)));
 const expected = hash.digest("hex").slice(0, 7);
 const html = readFileSync(join(root, "index.html"), "utf8");
-const versions = [...html.matchAll(/(?:style\.css|data\.js|find\.js|ui-state\.js|app\.js)\?v=([^"']+)/g)]
+const versions = [...html.matchAll(/(?:style\.css|data\.js|guide-index\.js|find\.js|ui-state\.js|app\.js)\?v=([^"']+)/g)]
   .map((match) => match[1]);
 
 assert.equal(versions.length, assets.length, "모든 자산에 캐시 버전이 있어야 함");

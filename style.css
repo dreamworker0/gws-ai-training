@@ -440,6 +440,7 @@ a.pg:hover { border-color: var(--brand); }
 }
 .qk.k-item  { background: var(--brand-soft); color: var(--brand); }
 .qk.k-slide { background: var(--b-soft); color: var(--b); }
+.qk.k-body  { background: var(--bg-alt); color: var(--fg); border: 1px solid var(--line); }
 .qt { min-width: 0; }
 .qt b { display: block; font-size: 14px; font-weight: 600; }
 .qt small { color: var(--fg-soft); font-size: 12px; }

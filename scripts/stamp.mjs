@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const ASSETS = ["style.css", "data.js", "find.js", "ui-state.js", "app.js"];
+const ASSETS = ["style.css", "data.js", "guide-index.js", "find.js", "ui-state.js", "app.js"];
 const PAGE = join(ROOT, "index.html");
 
 const h = createHash("sha1");
