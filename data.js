@@ -207,6 +207,7 @@ const ITEM_SLIDES = {
    첫 화면에는 앞의 6개만 보입니다. 오래된 줄은 지우지 않아도 됩니다.
    ─────────────────────────────────────────────────────────────────── */
 const RECENT = [
+  { date: "2026-12-22", id: "a09", what: "강의 뒤 보충 — 필터 자동 전달은 주소 확인부터, 메일 위임 조건, 화면 캡처·USB 막기의 실제 조건" },
   { date: "2026-12-21", id: "b07", what: "강의 뒤 보충 — 무료·유료 API 키의 데이터 처리, 스크립트 속성에 넣은 키도 편집자는 볼 수 있음" },
   { date: "2026-12-15", id: "a09", what: "「첨부만 주고받는 메일에서, 업무의 중심으로.」 그림·실습 페이지 — 참조·숨은참조·메일 병합·비밀 모드·라벨·필터·위임·용량 관리" },
   { date: "2026-12-15", id: "a07", what: "「흩어진 업무 도구를, 한 화면에 담아요.」 그림·실습 페이지 — 사이트 도구로 내부 포털·미리보기·게시·코드 삽입" },
@@ -2081,6 +2082,10 @@ const CURRICULUM = [
       { was: "지메일은 수신 확인 기능이 없다.", now: "업무 계정은 **관리자가 관리 콘솔에서 켜면** 보낼 때 수신 확인을 요청할 수 있습니다(상대가 승인해야 표시). 비영리 에디션에서 되는지는 확인이 필요합니다. 개인 계정은 확장 프로그램을 써야 합니다.", src: [{ t: "관리자 도움말 — 수신 확인 허용", u: "https://knowledge.workspace.google.com/admin/gmail/let-users-request-read-receipts" }], date: "2026-11-20" },
       { was: "시트를 연결하면 누구나 메일 병합을 쓸 수 있다.", now: "지메일 메일 병합의 공식 지원은 **Business Standard 이상**이고 **비영리 무료 에디션은 표에 없습니다.** 하루 **1,500명**까지 보낼 수 있습니다. 기관마다 안 될 수 있으니 미리 확인하세요.", src: [{ t: "지메일 도움말 — 메일 병합", u: "https://support.google.com/mail/answer/12921167" }], date: "2026-11-20" },
       { was: "필터는 앞으로 올 메일에만 적용된다.", now: "필터를 만들 때 **「일치하는 대화에도 필터 적용」**을 체크하면 **이미 받은 메일에도** 적용됩니다(제3자 자료로 확인).", src: [{ t: "지메일 필터 설명(제3자)", u: "https://hiverhq.com/blog/gmail-filters" }], date: "2026-11-20" },
+      { was: "필터만 만들면 특정 메일을 팀장님께 자동으로 전달할 수 있다.", now: "먼저 지메일 설정에 **전달 받을 주소를 등록**하고, 받는 분이 **확인 메일의 링크를 눌러야** 필터에서 그 주소로 전달할 수 있습니다.", src: [{ t: "지메일 도움말 — 자동 전달", u: "https://support.google.com/mail/answer/10957?hl=ko" }], date: "2026-12-22" },
+      { was: "메일 위임을 켜 두면 직원 누구나 대표 메일함에 들어갈 수 있다.", now: "위임은 **같은 조직의 업무 계정끼리만** 됩니다. 동시에 들어갈 수 있는 사람은 보통 **40명**까지입니다. 관리자가 허용하면 구글 그룹에도 위임할 수 있습니다.", src: [{ t: "관리자 도움말 — 메일 위임 허용", u: "https://knowledge.workspace.google.com/admin/gmail/let-users-delegate-access-to-a-gmail-account" }], date: "2026-12-22" },
+      { was: "마이크로소프트 365는 화면 캡처까지 막아 준다.", now: "저절로 막히지는 않습니다. 문서나 메일에 **보호 설정을 걸고 「복사」 권한을 빼야** 캡처도 함께 막힙니다. 지메일 비밀 모드는 전달·다운로드·인쇄는 막지만 캡처는 막지 못합니다.", src: [{ t: "마이크로소프트 — 사용 권한(복사·EXTRACT)", u: "https://learn.microsoft.com/en-us/azure/information-protection/configure-usage-rights" }, { t: "지메일 도움말 — 비밀 모드", u: "https://support.google.com/mail/answer/7674059?hl=ko" }], date: "2026-12-22" },
+      { was: "USB를 막으려면 운영체제를 크롬OS로 바꿔야 하고, 그것은 공짜다.", now: "윈도우를 그대로 쓰면서 **구글 관리 콘솔의 윈도우 기기 설정**으로도 USB 저장장치를 막을 수 있습니다(요금제에 따라 다름). 크롬OS 플렉스는 설치는 무료지만, 관리 콘솔로 정책을 걸려면 **기기마다 유료 업그레이드**가 필요합니다.", src: [{ t: "관리자 도움말 — 윈도우 기기 맞춤 설정", u: "https://knowledge.workspace.google.com/admin/devices/common-custom-settings-for-windows-10-or-11-devices" }, { t: "크롬OS 플렉스 자주 묻는 질문", u: "https://support.google.com/chromeosflex/answer/11543105?hl=ko" }], date: "2026-12-22" },
     ],
     notes: [],
   },
