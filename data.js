@@ -207,6 +207,7 @@ const ITEM_SLIDES = {
    첫 화면에는 앞의 6개만 보입니다. 오래된 줄은 지우지 않아도 됩니다.
    ─────────────────────────────────────────────────────────────────── */
 const RECENT = [
+  { date: "2026-12-22", id: "a07", what: "강의 뒤 보충 — 사이트에 넣은 시트·차트의 공유 권한, 차량 예약 자동 수락, 문서에서 할 일 맡기기 조건, 조직 단위와 그룹" },
   { date: "2026-12-22", id: "a09", what: "강의 뒤 보충 — 필터 자동 전달은 주소 확인부터, 메일 위임 조건, 화면 캡처·USB 막기의 실제 조건" },
   { date: "2026-12-21", id: "b07", what: "강의 뒤 보충 — 무료·유료 API 키의 데이터 처리, 스크립트 속성에 넣은 키도 편집자는 볼 수 있음" },
   { date: "2026-12-15", id: "a09", what: "「첨부만 주고받는 메일에서, 업무의 중심으로.」 그림·실습 페이지 — 참조·숨은참조·메일 병합·비밀 모드·라벨·필터·위임·용량 관리" },
@@ -1693,6 +1694,8 @@ const CURRICULUM = [
       { was: "회의실(리소스)을 등록하면 1시간쯤 뒤에 뜬다.", now: "보통 **몇 분 안에** 뜨지만 길면 **최대 24시간**까지 걸립니다. 그리고 관리자 계정은 원래 모든 일정이 보이니, 예약이 잘 되는지는 **일반 직원 계정**으로 시험합니다.", src: [{ t: "캘린더 리소스 만들기(관리자 도움말)", u: "https://support.google.com/a/answer/1033925?hl=ko" }], date: "2026-12-16" },
       { was: "업무 캘린더 화면에서 개인(gmail.com) 캘린더에도 바로 일정을 넣을 수 있다.", now: "먼저 개인 캘린더를 업무 계정에 **공유**해 두어야 하고, 권한도 **「일정 변경」 이상**이어야 업무 화면에서 개인 캘린더에 일정을 넣을 수 있습니다.", src: [{ t: "캘린더 공유 도움말", u: "https://support.google.com/calendar/answer/37082?hl=ko" }], date: "2026-12-16" },
       { was: "매일·매주 반복 일정은 240번쯤 만들어진다.", now: "반복 일정은 **최대 730회**까지 만들어집니다. 매일 반복이면 약 2년 뒤에 끝나니, 그 뒤에도 필요하면 다시 반복을 걸어 둡니다.", src: [{ t: "캘린더 반복 일정 도움말", u: "https://support.google.com/calendar/answer/37115?hl=ko" }], date: "2026-12-16" },
+      { was: "이미 예약된 차량·공간은 언제나 겹쳐 빌릴 수 없다.", now: "기본 설정에서는 겹치는 예약이 거절됩니다. 다만 그 자원 캘린더의 **「초대 자동 수락」 설정에 달려 있어서**, 「모든 초대 자동 추가」로 두면 같은 시간에 겹쳐 잡힐 수 있습니다. 관리자가 자원마다 한 번 확인해 두십시오.", src: [{ t: "관리자 도움말 — 캘린더 리소스 관리", u: "https://support.google.com/a/answer/7046439?hl=ko" }], date: "2026-12-22" },
+      { was: "구글 문서의 체크리스트에서 누구에게나 할 일을 맡길 수 있다.", now: "업무·학교 계정에서, **같은 기관 사람에게만** 맡길 수 있습니다. 받는 사람이 고칠 수 있도록 **문서 편집 권한**도 함께 주고, 캘린더에도 보이게 하려면 **날짜**를 넣습니다.", src: [{ t: "구글 태스크 도움말 — 문서에서 할 일 맡기기", u: "https://support.google.com/tasks/answer/12048749?hl=ko" }], date: "2026-12-22" },
     ],
     qa: [
       { q: "일정이 겹친다고 노란 느낌표가 떠요. 추가가 안 되는 건가요?", a: "추가는 됩니다. 그 사람에게 이미 일정이 있다는 **주의 표시**일 뿐입니다." },
@@ -1762,6 +1765,7 @@ const CURRICULUM = [
       { was: "관리자가 소유권을 넘기면 직원 파일이 사라지니 직원이 알아챈다.", now: "소유권을 넘겨도 **파일은 사라지지 않고** 이전 소유자도 계속 편집할 수 있습니다. 다만 **안내 메일이 가므로** 직원이 알게 되는 것은 같습니다.", src: [{ t: "관리자 소유권 이전 도움말", u: "https://knowledge.workspace.google.com/admin/drive/transfer-drive-files-to-a-new-owner-as-an-admin" }], date: "2026-10-24" },
       { was: "MS 365는 USB 차단·바탕화면·PC 켜고 끈 시각까지 다룬다.", now: "그 기능은 **Intune이 들어 있는 요금제**(Business Premium, E3·E5 등)에서만 됩니다. Basic·Standard에는 없습니다.", src: [{ t: "Microsoft 365 Business Premium", u: "https://www.microsoft.com/microsoft-365/business/microsoft-365-business-premium" }], date: "2026-10-24" },
       { was: "2단계 인증은 휴대폰 OTP 앱이 가장 높은 수준.", now: "구글은 **보안 키가 가장 안전**하다고 안내합니다. 구글 메시지(휴대폰 알림)와 OTP 앱은 「좋은 대안」, **문자 메시지는 권하지 않습니다**(가로채일 수 있음). 관리자는 보안 키만 쓰도록 강제할 수도 있습니다.", src: [{ t: "2단계 인증 — 관리자 도움말", u: "https://knowledge.workspace.google.com/admin/security/protect-your-business-with-2-step-verification?hl=ko" }], date: "2026-10-24" },
+      { was: "조직 단위에 부서를 넣으면 잘못된 설정이다.", now: "부서별로 나누는 것 자체는 괜찮습니다(구글도 재무·인사 부서를 예로 듭니다). 조직 단위는 **사람 묶음마다 설정을 다르게 줄 때** 쓰는 것이라, 모두 같은 설정이면 나눌 필요가 없습니다. 메일을 함께 받거나 자료를 공유하는 팀 묶음은 **그룹**으로 만듭니다.", src: [{ t: "관리자 도움말 — 조직 구조의 작동 방식", u: "https://knowledge.workspace.google.com/admin/users/advanced/how-the-organizational-structure-works" }], date: "2026-12-22" },
     ],
     /* 현장에서 나온 질문 — 녹음에서 수강생이 실제로 물은 것 */
     qa: [
@@ -1984,6 +1988,7 @@ const CURRICULUM = [
     fixes: [
       { was: "사이트 맞춤 URL은 도메인에서 MX 레코드를 설정한다.", now: "맞춤 URL에 필요한 것은 **CNAME 레코드**(값 `ghs.googlehosted.com`)이고, **도메인 업체 쪽**에 넣습니다. MX는 메일용 레코드라 상관이 없습니다. 관리 콘솔에서 맞춤 URL을 지정한 뒤 반영까지 **최대 24시간**, 기관 밖 사람이 보려면 사이트를 **외부 공개**로 게시해야 합니다.", src: [{ t: "구글 도움말 — 사이트 맞춤 URL", u: "https://support.google.com/a/answer/7392423" }, { t: "구글 도움말 — CNAME 레코드", u: "https://support.google.com/a/answer/112038" }], date: "2026-11-20" },
       { was: "업무 계정은 제미나이 캔버스 링크 공유가 안 된다.", now: "막혀 있는 것은 **공개 링크 공유의 기본값**입니다. 관리자가 관리 콘솔 › 생성형 AI › Gemini 앱 › **공유**에서 켜면 업무 계정도 캔버스를 링크·드라이브로 공유할 수 있습니다(드라이브 공유는 기관 드라이브 정책을 따름). 사이트에 넣을 때는 링크 대신 **콘텐츠 복사 → 삽입 코드**를 쓰면 됩니다.", src: [{ t: "관리자 도움말 — Gemini 앱 공유 켜고 끄기", u: "https://knowledge.workspace.google.com/admin/gemini/turn-conversation-sharing-on-or-off" }, { t: "워크스페이스 업데이트(2026-04)", u: "https://workspaceupdates.googleblog.com/2026/04/share-chats-canvases-and-generated-media-from-the-Gemini-app-securely-via-Google-Drive.html" }], date: "2026-11-20" },
+      { was: "사이트에 넣은 시트 차트는 사이트를 공개하면 누구나 본다.", now: "사이트 공개와 **넣은 파일의 공유 권한은 따로**입니다. 원본 시트가 비공개면 바깥 사람에게는 차트가 보이지 않을 수 있으니, 원본 파일의 공유 설정도 확인하고 **시크릿 창**으로 열어 봅니다. 개인정보가 든 시트는 공개하지 마십시오.", src: [{ t: "구글 사이트 도구 도움말 — 파일·콘텐츠 넣기", u: "https://support.google.com/sites/answer/90569?hl=ko" }], date: "2026-12-22" },
     ],
     qa: [
       { q: "사이트 도구와 노션은 무엇이 다른가요?", a: "둘 다 결과는 **게시된 페이지**라 비슷해 보이지만 만드는 과정이 다릅니다. 노션은 할 수 있는 것이 훨씬 많고, 사이트 도구는 할 수 있는 것이 적은 대신 **훨씬 쉽습니다.** 기관 인트라넷·업무 매뉴얼처럼 직원 모두가 보는 페이지라면 사이트 도구로 충분한 경우가 많습니다." },
@@ -2712,6 +2717,7 @@ const CURRICULUM = [
       { was: "클로드 팀 좌석은 개인 Pro보다 1.5배, 비싼 좌석은 6.5배 쓸 수 있다.", now: "공식 수치는 표준 좌석 **1.25배**, 프리미엄 좌석 **6.25배**(Pro 대비, 세션당)입니다.", src: [{ t: "Claude Team 플랜 도움말", u: "https://support.claude.com/en/articles/9266767-what-is-the-team-plan" }], date: "2026-10-24" },
       { was: "개인 계정 AI는 유료로 써도 다 학습한다.", now: "개인 계정은 **기본으로 학습에 쓰일 수 있지만**, 제미나이는 「Gemini 앱 활동」, 챗GPT는 「모두를 위한 모델 개선」을 끄면 이후 대화는 학습에 쓰이지 않습니다. 그래도 이용자 정보는 기관 계정에서만 다루세요.", src: [{ t: "Gemini 앱 활동 도움말", u: "https://support.google.com/gemini/answer/13594961?hl=ko" }], date: "2026-10-24" },
       { was: "구글 워크스페이스 정가는 1인당 월 13달러.", now: "Business Standard 정가는 **월 $14**이고, 첫 20명에게 12개월 동안 **$12.60**(10% 할인)이 적용됩니다. 비영리는 연 약정 $3.50입니다.", src: [{ t: "Google Workspace 요금", u: "https://workspace.google.com/pricing" }, { t: "구글 비영리 요금 비교", u: "https://www.google.com/nonprofits/workspace/compare/" }], date: "2026-10-24" },
+      { was: "챗GPT 스카이다이브(말로 컴퓨터를 조작하는 기능)는 8.8달러 요금제로 쓸 수 있다.", now: "공식 요금표에는 스카이다이브가 **Pro 요금제** 기능으로 적혀 있습니다. 가장 싼 Go 요금제에는 없습니다. 요금과 제공 범위는 자주 바뀌니 쓰기 전에 요금표를 확인하십시오.", src: [{ t: "ChatGPT 요금표", u: "https://chatgpt.com/pricing/" }], date: "2026-12-22" },
     ],
     /* 현장에서 나온 질문 — 녹음에서 수강생이 실제로 물은 것 */
     qa: [
