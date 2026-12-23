@@ -207,6 +207,7 @@ const ITEM_SLIDES = {
    첫 화면에는 앞의 6개만 보입니다. 오래된 줄은 지우지 않아도 됩니다.
    ─────────────────────────────────────────────────────────────────── */
 const RECENT = [
+  { date: "2026-12-23", id: "a09", what: "강의 뒤 보충 — 중요 표시와 스팸, 일반 메일 500명과 메일 병합 1,500명, 레이아웃 요금제" },
   { date: "2026-12-22", id: "a07", what: "강의 뒤 보충 — 사이트에 넣은 시트·차트의 공유 권한, 차량 예약 자동 수락, 문서에서 할 일 맡기기 조건, 조직 단위와 그룹" },
   { date: "2026-12-22", id: "a09", what: "강의 뒤 보충 — 필터 자동 전달은 주소 확인부터, 메일 위임 조건, 화면 캡처·USB 막기의 실제 조건" },
   { date: "2026-12-21", id: "b07", what: "강의 뒤 보충 — 무료·유료 API 키의 데이터 처리, 스크립트 속성에 넣은 키도 편집자는 볼 수 있음" },
@@ -2091,6 +2092,9 @@ const CURRICULUM = [
       { was: "메일 위임을 켜 두면 직원 누구나 대표 메일함에 들어갈 수 있다.", now: "위임은 **같은 조직의 업무 계정끼리만** 됩니다. 동시에 들어갈 수 있는 사람은 보통 **40명**까지입니다. 관리자가 허용하면 구글 그룹에도 위임할 수 있습니다.", src: [{ t: "관리자 도움말 — 메일 위임 허용", u: "https://knowledge.workspace.google.com/admin/gmail/let-users-delegate-access-to-a-gmail-account" }], date: "2026-12-22" },
       { was: "마이크로소프트 365는 화면 캡처까지 막아 준다.", now: "저절로 막히지는 않습니다. 문서나 메일에 **보호 설정을 걸고 「복사」 권한을 빼야** 캡처도 함께 막힙니다. 지메일 비밀 모드는 전달·다운로드·인쇄는 막지만 캡처는 막지 못합니다.", src: [{ t: "마이크로소프트 — 사용 권한(복사·EXTRACT)", u: "https://learn.microsoft.com/en-us/azure/information-protection/configure-usage-rights" }, { t: "지메일 도움말 — 비밀 모드", u: "https://support.google.com/mail/answer/7674059?hl=ko" }], date: "2026-12-22" },
       { was: "USB를 막으려면 운영체제를 크롬OS로 바꿔야 하고, 그것은 공짜다.", now: "윈도우를 그대로 쓰면서 **구글 관리 콘솔의 윈도우 기기 설정**으로도 USB 저장장치를 막을 수 있습니다(요금제에 따라 다름). 크롬OS 플렉스는 설치는 무료지만, 관리 콘솔로 정책을 걸려면 **기기마다 유료 업그레이드**가 필요합니다.", src: [{ t: "관리자 도움말 — 윈도우 기기 맞춤 설정", u: "https://knowledge.workspace.google.com/admin/devices/common-custom-settings-for-windows-10-or-11-devices" }, { t: "크롬OS 플렉스 자주 묻는 질문", u: "https://support.google.com/chromeosflex/answer/11543105?hl=ko" }], date: "2026-12-22" },
+      { was: "「중요」 표시를 해 두면 그 메일은 다음부터 스팸으로 가지 않는다.", now: "중요 표시는 어떤 메일이 중요한지 지메일에 알려 주는 기능입니다. 스팸으로 가지 않게 하려면 **「스팸 아님」을 누르거나, 보낸 사람을 주소록에 넣거나, 필터에서 「스팸으로 보내지 않음」**을 고릅니다.", src: [{ t: "지메일 도움말 — 정상 메일이 스팸함에 있을 때", u: "https://support.google.com/mail/answer/16457426" }], date: "2026-12-23" },
+      { was: "외부 사람에게는 한 번에 500명까지라서, 메일 병합도 500명씩 나눠 보낸다.", now: "**500명은 일반 메일 한 통**에 넣을 수 있는 외부 사람 수입니다. **메일 병합은 하루 1,500명**이 한도이고, 그날 보낸 일반 메일도 함께 셉니다.", src: [{ t: "관리자 도움말 — 지메일 보내기 한도", u: "https://knowledge.workspace.google.com/admin/gmail/gmail-sending-limits-in-google-workspace" }, { t: "지메일 도움말 — 메일 병합", u: "https://support.google.com/mail/answer/12921167" }], date: "2026-12-23" },
+      { was: "소식지 모양의 「레이아웃」은 어느 기관이나 쓸 수 있다.", now: "공식 도움말의 지원 목록에는 **Business Standard 이상** 등이 있고 **비영리 무료 에디션은 보이지 않습니다.** 메뉴가 없으면 요금제부터 확인하세요.", src: [{ t: "지메일 도움말 — 브랜드 메일 만들기", u: "https://support.google.com/mail/answer/13397089" }], date: "2026-12-23" },
     ],
     notes: [],
   },
@@ -2238,6 +2242,7 @@ const CURRICULUM = [
     /* 강의 뒤 보충 — 강의에서 한 말 중 틀리거나 바뀐 것 (근거 확인일 포함) */
     fixes: [
       { was: "슬랙은 비영리 단체면 무료.", now: "**회원 250명 이하** 워크스페이스는 Pro 플랜을 무상으로, 그보다 크면 Pro 85% 할인입니다. Business+는 규모와 상관없이 85% 할인이고, 슬랙의 비영리 승인을 받아야 합니다.", src: [{ t: "Slack 비영리 할인", u: "https://slack.com/help/articles/204368833" }], date: "2026-10-24" },
+      { was: "슬랙은 글을 저절로 지우지 않는다.", now: "**무료 슬랙**은 90일이 지난 글을 볼 수 없게 하고, **1년이 지난 글과 파일은 영구히 지웁니다.** 오래 남길 자료는 드라이브에도 두세요.", src: [{ t: "슬랙 도움말 — 무료 요금제의 사용 한도", u: "https://slack.com/help/articles/27204752526611" }], date: "2026-12-23" },
     ],
     /* 현장에서 나온 질문 — 녹음에서 수강생이 실제로 물은 것 */
     qa: [
@@ -2717,7 +2722,7 @@ const CURRICULUM = [
       { was: "클로드 팀 좌석은 개인 Pro보다 1.5배, 비싼 좌석은 6.5배 쓸 수 있다.", now: "공식 수치는 표준 좌석 **1.25배**, 프리미엄 좌석 **6.25배**(Pro 대비, 세션당)입니다.", src: [{ t: "Claude Team 플랜 도움말", u: "https://support.claude.com/en/articles/9266767-what-is-the-team-plan" }], date: "2026-10-24" },
       { was: "개인 계정 AI는 유료로 써도 다 학습한다.", now: "개인 계정은 **기본으로 학습에 쓰일 수 있지만**, 제미나이는 「Gemini 앱 활동」, 챗GPT는 「모두를 위한 모델 개선」을 끄면 이후 대화는 학습에 쓰이지 않습니다. 그래도 이용자 정보는 기관 계정에서만 다루세요.", src: [{ t: "Gemini 앱 활동 도움말", u: "https://support.google.com/gemini/answer/13594961?hl=ko" }], date: "2026-10-24" },
       { was: "구글 워크스페이스 정가는 1인당 월 13달러.", now: "Business Standard 정가는 **월 $14**이고, 첫 20명에게 12개월 동안 **$12.60**(10% 할인)이 적용됩니다. 비영리는 연 약정 $3.50입니다.", src: [{ t: "Google Workspace 요금", u: "https://workspace.google.com/pricing" }, { t: "구글 비영리 요금 비교", u: "https://www.google.com/nonprofits/workspace/compare/" }], date: "2026-10-24" },
-      { was: "챗GPT 스카이다이브(말로 컴퓨터를 조작하는 기능)는 8.8달러 요금제로 쓸 수 있다.", now: "공식 요금표에는 스카이다이브가 **Pro 요금제** 기능으로 적혀 있습니다. 가장 싼 Go 요금제에는 없습니다. 요금과 제공 범위는 자주 바뀌니 쓰기 전에 요금표를 확인하십시오.", src: [{ t: "ChatGPT 요금표", u: "https://chatgpt.com/pricing/" }], date: "2026-12-22" },
+      { was: "챗GPT 스카이다이브(말로 컴퓨터를 조작하는 기능)는 8.8달러 요금제로 쓸 수 있다.", now: "공식 요금표에는 스카이다이브가 **Pro 요금제** 기능으로 적혀 있습니다. 가장 싼 Go 요금제에는 없습니다. 다만 Plus와 Business 일반 좌석은 **한국 시각 2027년 1월 3일 새벽 3시까지 일주일에 한 시간** 무료로 써 볼 수 있습니다. 그 뒤에는 Pro나 Business 프리미엄 좌석이 필요합니다.", src: [{ t: "ChatGPT 요금표", u: "https://chatgpt.com/pricing/" }, { t: "OpenAI 도움말 — 스카이다이브 연말 무료 체험", u: "https://help.openai.com/en/articles/20001753-skydive-holiday-promo" }], date: "2026-12-23" },
     ],
     /* 현장에서 나온 질문 — 녹음에서 수강생이 실제로 물은 것 */
     qa: [
