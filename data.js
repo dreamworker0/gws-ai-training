@@ -207,6 +207,7 @@ const ITEM_SLIDES = {
    첫 화면에는 앞의 6개만 보입니다. 오래된 줄은 지우지 않아도 됩니다.
    ─────────────────────────────────────────────────────────────────── */
 const RECENT = [
+  { date: "2026-12-23", id: "b13", what: "강의 뒤 보충 — 피벗 테이블의 「공백」은 조건 필터로, 보조 이메일·메일 위임·비밀 메일의 조건, 퇴사자 자료 넘기기, 킵 버전 기록과 알림" },
   { date: "2026-12-23", id: "a09", what: "강의 뒤 보충 — 중요 표시와 스팸, 일반 메일 500명과 메일 병합 1,500명, 레이아웃 요금제" },
   { date: "2026-12-22", id: "a07", what: "강의 뒤 보충 — 사이트에 넣은 시트·차트의 공유 권한, 차량 예약 자동 수락, 문서에서 할 일 맡기기 조건, 조직 단위와 그룹" },
   { date: "2026-12-22", id: "a09", what: "강의 뒤 보충 — 필터 자동 전달은 주소 확인부터, 메일 위임 조건, 화면 캡처·USB 막기의 실제 조건" },
@@ -1166,6 +1167,9 @@ const CURRICULUM = [
     docs: [
       { t: "Google for Nonprofits 안내", u: "https://www.google.com/nonprofits/" },
     ],
+    fixes: [
+      { was: "비영리 기관은 계정을 얼마든지 무료로 만들 수 있다.", now: "무료는 맞지만 인원 한도가 있습니다. 새로 가입한 기관은 **300명**까지이고, 더 필요하면 지원팀에 요청해 **최대 2,000명**까지 늘릴 수 있습니다.", src: [{ t: "관리자 도움말 — 비영리단체용 에디션", u: "https://knowledge.workspace.google.com/admin/getting-started/editions/google-workspace-for-nonprofits-edition" }], date: "2026-12-23" },
+    ],
     notes: [
       "비영리 인증을 받으면 워크스페이스만이 아니라 **AI 도구도 비영리 요금제**로 쓸 수 있습니다 — 자세한 비교는 B트랙 「에이전트 AI 도구」 항목에 정리해 두었습니다.",
     ],
@@ -1767,6 +1771,7 @@ const CURRICULUM = [
       { was: "MS 365는 USB 차단·바탕화면·PC 켜고 끈 시각까지 다룬다.", now: "그 기능은 **Intune이 들어 있는 요금제**(Business Premium, E3·E5 등)에서만 됩니다. Basic·Standard에는 없습니다.", src: [{ t: "Microsoft 365 Business Premium", u: "https://www.microsoft.com/microsoft-365/business/microsoft-365-business-premium" }], date: "2026-10-24" },
       { was: "2단계 인증은 휴대폰 OTP 앱이 가장 높은 수준.", now: "구글은 **보안 키가 가장 안전**하다고 안내합니다. 구글 메시지(휴대폰 알림)와 OTP 앱은 「좋은 대안」, **문자 메시지는 권하지 않습니다**(가로채일 수 있음). 관리자는 보안 키만 쓰도록 강제할 수도 있습니다.", src: [{ t: "2단계 인증 — 관리자 도움말", u: "https://knowledge.workspace.google.com/admin/security/protect-your-business-with-2-step-verification?hl=ko" }], date: "2026-10-24" },
       { was: "조직 단위에 부서를 넣으면 잘못된 설정이다.", now: "부서별로 나누는 것 자체는 괜찮습니다(구글도 재무·인사 부서를 예로 듭니다). 조직 단위는 **사람 묶음마다 설정을 다르게 줄 때** 쓰는 것이라, 모두 같은 설정이면 나눌 필요가 없습니다. 메일을 함께 받거나 자료를 공유하는 팀 묶음은 **그룹**으로 만듭니다.", src: [{ t: "관리자 도움말 — 조직 구조의 작동 방식", u: "https://knowledge.workspace.google.com/admin/users/advanced/how-the-organizational-structure-works" }], date: "2026-12-22" },
+      { was: "퇴사자 계정을 지울 때 데이터를 모두 다음 직원에게 넘길 수 있다.", now: "삭제 화면에서 넘길 수 있는 것은 **드라이브 파일과 기본 캘린더** 등이고 **지메일은 빠집니다.** 메일은 지우기 전에 따로 옮겨 두세요. 계정 삭제는 **최고 관리자**가 하며, 지운 뒤 20일 안에는 되살릴 수 있습니다.", src: [{ t: "관리자 도움말 — 사용자 삭제", u: "https://knowledge.workspace.google.com/admin/users/delete-or-remove-a-user-from-your-organization" }], date: "2026-12-23" },
     ],
     /* 현장에서 나온 질문 — 녹음에서 수강생이 실제로 물은 것 */
     qa: [
@@ -1922,6 +1927,8 @@ const CURRICULUM = [
     fixes: [
       { was: "킵 메모는 개인 계정끼리 공유가 안 된다.", now: "**상대 이메일 주소를 직접 넣으면 공유됩니다.** 개인 계정에서는 이름 자동완성만 안 될 뿐입니다.", src: [{ t: "구글 킵 도움말 — 메모 공유", u: "https://support.google.com/keep/answer/6101196" }], date: "2026-11-20" },
       { was: "색깔별로 모아 보려면 특별한 명령어를 써야 한다.", now: "킵 **검색창을 누르면 색상 필터**가 바로 나옵니다. 눌러서 같은 색 메모만 모아 볼 수 있습니다.", src: [{ t: "구글 킵 도움말 — 메모 찾기", u: "https://support.google.com/keep/answer/2888263" }], date: "2026-11-20" },
+      { was: "킵 메모는 버전 기록으로 고친 내용을 모두 볼 수 있다.", now: "도움말은 **컴퓨터에서** 여는 방법을 안내하며, **글자를 고친 기록만** 나오고 이미지는 나오지 않습니다. 옛 내용은 텍스트 파일로 내려받습니다.", src: [{ t: "구글 킵 도움말 — 버전 기록", u: "https://support.google.com/keep/answer/13820887" }], date: "2026-12-23" },
+      { was: "킵에서 알림을 맞추면 킵 앱이 알려 준다.", now: "킵 알림은 이제 **구글 할 일(Tasks)에 저장**되고, 알림도 **캘린더나 할 일 앱**에서 울립니다. 휴대폰에 둘 중 하나를 설치해 두세요.", src: [{ t: "구글 할 일 도움말 — 킵 알림", u: "https://support.google.com/tasks/answer/16540694" }], date: "2026-12-23" },
     ],
     notes: [],
   },
@@ -2095,6 +2102,9 @@ const CURRICULUM = [
       { was: "「중요」 표시를 해 두면 그 메일은 다음부터 스팸으로 가지 않는다.", now: "중요 표시는 어떤 메일이 중요한지 지메일에 알려 주는 기능입니다. 스팸으로 가지 않게 하려면 **「스팸 아님」을 누르거나, 보낸 사람을 주소록에 넣거나, 필터에서 「스팸으로 보내지 않음」**을 고릅니다.", src: [{ t: "지메일 도움말 — 정상 메일이 스팸함에 있을 때", u: "https://support.google.com/mail/answer/16457426" }], date: "2026-12-23" },
       { was: "외부 사람에게는 한 번에 500명까지라서, 메일 병합도 500명씩 나눠 보낸다.", now: "**500명은 일반 메일 한 통**에 넣을 수 있는 외부 사람 수입니다. **메일 병합은 하루 1,500명**이 한도이고, 그날 보낸 일반 메일도 함께 셉니다.", src: [{ t: "관리자 도움말 — 지메일 보내기 한도", u: "https://knowledge.workspace.google.com/admin/gmail/gmail-sending-limits-in-google-workspace" }, { t: "지메일 도움말 — 메일 병합", u: "https://support.google.com/mail/answer/12921167" }], date: "2026-12-23" },
       { was: "소식지 모양의 「레이아웃」은 어느 기관이나 쓸 수 있다.", now: "공식 도움말의 지원 목록에는 **Business Standard 이상** 등이 있고 **비영리 무료 에디션은 보이지 않습니다.** 메뉴가 없으면 요금제부터 확인하세요.", src: [{ t: "지메일 도움말 — 브랜드 메일 만들기", u: "https://support.google.com/mail/answer/13397089" }], date: "2026-12-23" },
+      { was: "비밀 메일은 받는 사람의 휴대폰 번호를 꼭 넣어야 한다.", now: "보내는 사람이 **「SMS 비밀번호」를 골랐을 때만** 번호가 필요합니다. 「SMS 비밀번호 없음」으로 보내면 지메일을 쓰는 사람은 바로 열 수 있습니다.", src: [{ t: "지메일 도움말 — 비밀 메일 보내고 열기", u: "https://support.google.com/mail/answer/7674059" }], date: "2026-12-23" },
+      { was: "보조 이메일로 받은 메일의 답장은 늘 본래 주소로만 나간다.", now: "기본은 그렇습니다. 다만 본인이 지메일 설정의 **「다른 주소에서 메일 보내기」**에 보조 이메일을 등록하면 그 주소로도 보낼 수 있습니다.", src: [{ t: "관리자 도움말 — 보조 이메일(별칭) 추가", u: "https://knowledge.workspace.google.com/admin/users/add-or-delete-an-alternate-email-address-email-alias" }], date: "2026-12-23" },
+      { was: "메일 위임은 켜고 나서 늦어도 40분이면 적용된다.", now: "보통은 빨리 되지만 **최대 24시간**까지 걸릴 수 있습니다. 상대가 수락한 뒤에도 하루까지 걸릴 수 있고, **초대는 일주일이 지나면 만료**됩니다.", src: [{ t: "관리자 도움말 — 메일 위임 허용", u: "https://knowledge.workspace.google.com/admin/gmail/let-users-delegate-access-to-a-gmail-account" }, { t: "지메일 도움말 — 메일 위임", u: "https://support.google.com/mail/answer/138350" }], date: "2026-12-23" },
     ],
     notes: [],
   },
@@ -2583,7 +2593,7 @@ const CURRICULUM = [
       },
       {
         h: "클릭 몇 번으로 비목별·지급 방법별 합계",
-        p: "**삽입 › 피벗 테이블**에서 데이터 범위의 끝 행 번호를 지워 「F40」 대신 「F」처럼 **열 끝까지** 잡아 두면, 나중에 들어오는 줄도 저절로 들어갑니다. 그다음 **값**에 지출 금액, **행**에 비목, **열**에 지급 방법을 넣으면 표가 바로 나옵니다. 끝까지 잡느라 생긴 「공백」 칸은 **필터**에서 체크를 풀어 숨깁니다. 항목이 많은 쪽을 행에 두면 위아래로 스크롤하며 읽기 편합니다.",
+        p: "**삽입 › 피벗 테이블**에서 데이터 범위의 끝 행 번호를 지워 「F40」 대신 「F」처럼 **열 끝까지** 잡아 두면, 나중에 들어오는 줄도 저절로 들어갑니다. 그다음 **값**에 지출 금액, **행**에 비목, **열**에 지급 방법을 넣으면 표가 바로 나옵니다. 끝까지 잡느라 생긴 「공백」 칸은 **필터 › 조건별 필터링 › 비어 있지 않음**으로 숨깁니다. 값 목록에서 「공백」 체크만 풀면 나중에 새로 생긴 비목이 표에서 빠질 수 있습니다. 항목이 많은 쪽을 행에 두면 위아래로 스크롤하며 읽기 편합니다.",
       },
       {
         h: "날짜는 연월로 묶고, 합계는 횟수로도",
@@ -2603,6 +2613,7 @@ const CURRICULUM = [
     /* 강의 뒤 보충 — 강의에서 한 말 중 틀리거나 바뀐 것 (근거 확인일 포함) */
     fixes: [
       { was: "나이팅게일이 로즈 다이어그램을 그려 보였고, 결과는 사망률 42% → 4%.", now: "흔히 인용되는 숫자는 **42% → 2%**입니다. 사망률은 1855년 위생 개선 뒤 떨어졌고, 로즈 다이어그램은 **전쟁 뒤 1858년** 보고서에 실려 군 병원 개혁을 이끌었습니다.", src: [{ t: "History of Medicine — Florence Nightingale", u: "https://www.historyofmedicine.com/author/d/florence-nightingale" }, { t: "The Scientist — Diagrammatic, 1858", u: "https://www.the-scientist.com/diagrammatic-war-1858-70702" }], date: "2026-10-24" },
+      { was: "피벗 테이블의 「공백」은 필터 목록에서 체크를 풀면 끝난다.", now: "체크로 고른 필터는 **그때 고른 값만** 보여 줍니다. 나중에 새 비목이 들어오면 표에서 빠질 수 있습니다. 자료가 계속 늘어나는 표라면 **「조건별 필터링 › 비어 있지 않음」**을 쓰세요.", src: [{ t: "구글 시트 도움말 — 피벗 테이블 맞춤설정", u: "https://support.google.com/docs/answer/7572895" }, { t: "구글 시트 개발자 문서 — 피벗 필터 기준", u: "https://developers.google.com/workspace/sheets/api/reference/rest/v4/spreadsheets/pivot-tables" }], date: "2026-12-23" },
     ],
     notes: [],
   },
