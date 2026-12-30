@@ -207,6 +207,8 @@ const ITEM_SLIDES = {
    첫 화면에는 앞의 6개만 보입니다. 오래된 줄은 지우지 않아도 됩니다.
    ─────────────────────────────────────────────────────────────────── */
 const RECENT = [
+  { date: "2026-12-30", id: "b07", what: "강의 뒤 보충 — 무료 키로 되는 것과 안 되는 것, 충전금 기한, 업무 계정 키, 모델 종료 예정" },
+  { date: "2026-12-30", id: "b06", what: "강의 뒤 보충 — 파이어베이스 무료 요금제" },
   { date: "2026-12-30", id: "b04", what: "강의 뒤 보충 — 스킬 나눠 주기와 지우기, 폴더째 읽히기, 「컴퓨터 사용」 켜기" },
   { date: "2026-12-30", id: "m-rhwp", what: "강의 뒤 보충 — hwp에서 hwpx로 바뀌는 시기" },
   { date: "2026-12-30", id: "b03-clasp", what: "강의 뒤 보충 — CLASP에 필요한 API 이름" },
@@ -2903,6 +2905,9 @@ const CURRICULUM = [
       { t: "Firebase 공식 문서", u: "https://firebase.google.com/docs?hl=ko" },
     ],
     notes: [],
+    fixes: [
+      { was: "파이어베이스는 유료지만 하루에 10원도 안 나온다.", now: "카드를 등록하지 않는 **무료 요금제(Spark)** 가 있습니다. 하루 읽기 5만 건, 쓰기 2만 건, 저장 1GB까지라 연습에는 넉넉합니다.", src: [{ t: "Firebase 요금", u: "https://firebase.google.com/pricing" }], date: "2026-12-30" },
+    ],
   },
   {
     id: "b06-sec", title: "만든 앱, 내놓기 전 보안 점검", status: "ready",
@@ -2965,6 +2970,12 @@ const CURRICULUM = [
     fixes: [
       { was: "정식 서비스에는 유료 API 키를 쓰면 안 된다. 구글이 받은 정보로 훈련시킨다.", now: "앞뒤가 바뀌었습니다. 보낸 내용이 구글의 제품 개선에 쓰일 수 있는 쪽은 **무료** 이용분이고, 결제를 연결한 **유료** 이용분은 쓰이지 않습니다. 기관 정보를 다루는 정식 서비스에는 **유료 키**를 씁니다.", src: [{ t: "Gemini API 약관(Google AI Studio)", u: "https://aistudio.google.com/docs/terms" }, { t: "Gemini API 요금", u: "https://aistudio.google.com/docs/pricing" }], date: "2026-12-21" },
       { was: "API 키를 스크립트 속성에 넣으면 코드가 해킹돼도 키는 해킹이 안 된다.", now: "코드 안에 키를 그대로 적는 것보다는 안전하지만, 스크립트 속성은 암호 금고가 아닙니다. 그 스크립트의 **편집 권한을 받은 사람은 키를 볼 수 있으니** 편집 권한을 아껴 주세요.", src: [{ t: "Apps Script 속성 서비스", u: "https://developers.google.com/apps-script/guides/properties" }], date: "2026-12-21" },
+      { was: "제미나이 무료 키로는 3.8 플래시 같은 좋은 모델을 못 쓴다.", now: "요금표에는 **3.8 Flash도 무료로 쓸 수 있는 모델**로 나옵니다(2026-12 확인). 다만 무료 한도는 모델마다 다릅니다. 앱이 멈추면 AI 스튜디오의 한도 화면을 보고, 더 가벼운 모델로 바꿔 보세요.", src: [{ t: "Gemini API 요금", u: "https://aistudio.google.com/docs/pricing" }], date: "2026-12-30" },
+      { was: "오늘 앱에 넣은 제미나이 3.1 플래시 라이트를 그대로 계속 쓴다.", now: "이 모델은 **빠르면 2027년 5월 7일에 종료**됩니다. 그 전에 클로드에게 「모델을 3.5 Flash-Lite로 바꿔 줘」라고 시키세요.", src: [{ t: "Gemini API 종료 예정 모델", u: "https://aistudio.google.com/docs/deprecations" }], date: "2026-12-30" },
+      { was: "챗GPT API를 쓰려면 5만 원 정도를 먼저 넣어야 한다.", now: "챗GPT API의 최소 충전액은 **5달러**입니다. 충전한 돈은 **1년이 지나면 사라지니** 조금씩 넣으세요.", src: [{ t: "OpenAI 도움말 — 선불 결제", u: "https://help.openai.com/en/articles/8264644-how-does-prepaid-billing-work" }], date: "2026-12-30" },
+      { was: "업무 계정으로는 돈을 내야 API 키를 만들 수 있다.", now: "공식 문서가 드는 조건은 요금이 아니라 **관리자 설정**입니다. 관리자가 구글 클라우드와 프로젝트 만들기를 허용하면 업무 계정에서도 키를 만들 수 있습니다.", src: [{ t: "Google AI Studio — 워크스페이스 계정", u: "https://aistudio.google.com/docs/workspace" }], date: "2026-12-30" },
+      { was: "무료 키로 만든 앱에 이용자 일지를 넣어 시험해 본다.", now: "무료 키로 보낸 내용은 **사람이 검토할 수도 있어**, 약관에서 개인정보와 민감한 정보를 넣지 말라고 합니다. 시험할 때는 **지어낸 자료**를 쓰세요.", src: [{ t: "Gemini API 약관", u: "https://aistudio.google.com/docs/terms" }], date: "2026-12-30" },
+      { was: "API로 그림이나 동영상도 만들어 달라고 하면 된다.", now: "되지만 **유료 키**가 있어야 합니다. 그림과 동영상을 만드는 모델은 무료로 쓸 수 없습니다(2026-12 확인).", src: [{ t: "Gemini API 요금", u: "https://aistudio.google.com/docs/pricing" }], date: "2026-12-30" },
     ],
     notes: [],
   },
