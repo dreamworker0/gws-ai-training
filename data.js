@@ -207,6 +207,8 @@ const ITEM_SLIDES = {
    첫 화면에는 앞의 6개만 보입니다. 오래된 줄은 지우지 않아도 됩니다.
    ─────────────────────────────────────────────────────────────────── */
 const RECENT = [
+  { date: "2026-12-30", id: "b04", what: "강의 뒤 보충 — 클로드 회사 계정과 평가 단추, 예약 작업 시각과 컴퓨터 켜 두기, 조직 지침의 한계, 폴더 밖 파일" },
+  { date: "2026-12-30", id: "b00-pick", what: "강의 뒤 보충 — 아티팩트 용량 한도와 「기여자」 권한" },
   { date: "2026-12-29", id: "a10", what: "강의 뒤 보충 — 응답 수 제한과 동시 제출, 문서에 붙인 차트를 새로 고칠 수 있는 사람" },
   { date: "2026-12-29", id: "b13", what: "강의 뒤 보충 — 시트 보호는 실수 방지용, 보안은 파일 공유 권한으로" },
   { date: "2026-12-23", id: "b04-aside", what: "강의 뒤 보충 — 어사이드 결제 확인의 기본값, 연결할 수 있는 구독, 개인정보 주의, 슬라이서가 미치는 범위, 데이터 스튜디오 이름" },
@@ -2393,6 +2395,10 @@ const CURRICULUM = [
       { t: "업무용 앱 도구 비교 — 전체 보기 (비교표·상황별 추천·퇴사 대비)", u: "guides/app-tools.html" },
     ],
     notes: [],
+    fixes: [
+      { was: "아티팩트의 용량 한도는 공개된 적이 없다.", now: "공개되어 있습니다. 아티팩트 하나에 저장하는 데이터는 **100MB 또는 기록 25,000건**까지, 올리는 파일은 한 개에 20MB까지입니다(2026-12 확인). 오래 쌓을 실적 자료는 구글 시트 같은 곳에 두는 편이 안전합니다.", src: [{ t: "Claude 도움말 — 아티팩트", u: "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them.md" }], date: "2026-12-30" },
+      { was: "「기여자」는 클로드 코드에서 만든 아티팩트에만 나온다.", now: "코드에서 만들었는지가 아니라 **데이터를 저장하는 아티팩트인지**가 기준입니다. 기여자는 내용을 입력해 데이터를 바꿀 수 있지만 화면과 기능은 고치지 못합니다. 고치는 일까지 맡기려면 편집자로 넣으세요.", src: [{ t: "Claude 도움말 — 아티팩트 공유", u: "https://support.claude.com/en/articles/9547008-share-artifacts.md" }], date: "2026-12-30" },
+    ],
   },
   {
     id: "b02", title: "깃허브 + 버셀 배포", status: "ready",
@@ -2750,6 +2756,11 @@ const CURRICULUM = [
       { was: "구글 워크스페이스 정가는 1인당 월 13달러.", now: "Business Standard 정가는 **월 $14**이고, 첫 20명에게 12개월 동안 **$12.60**(10% 할인)이 적용됩니다. 비영리는 연 약정 $3.50입니다.", src: [{ t: "Google Workspace 요금", u: "https://workspace.google.com/pricing" }, { t: "구글 비영리 요금 비교", u: "https://www.google.com/nonprofits/workspace/compare/" }], date: "2026-10-24" },
       { was: "챗GPT 스카이다이브(말로 컴퓨터를 조작하는 기능)는 8.8달러 요금제로 쓸 수 있다.", now: "공식 요금표에는 스카이다이브가 **Pro 요금제** 기능으로 적혀 있습니다. 가장 싼 Go 요금제에는 없습니다. 다만 Plus와 Business 일반 좌석은 **한국 시각 2027년 1월 3일 새벽 3시까지 일주일에 한 시간** 무료로 써 볼 수 있습니다. 그 뒤에는 Pro나 Business 프리미엄 좌석이 필요합니다.", src: [{ t: "ChatGPT 요금표", u: "https://chatgpt.com/pricing/" }, { t: "OpenAI 도움말 — 스카이다이브 연말 무료 체험", u: "https://help.openai.com/en/articles/20001753-skydive-holiday-promo" }], date: "2026-12-23" },
       { was: "유료 계정이면 제미나이 모델을 마음껏 골라 쓸 수 있다.", now: "유료 계정도 **모델마다 쓸 수 있는 횟수가 정해져 있고**, 무거운 모델일수록 적습니다. 가벼운 일은 가벼운 모델에 맡기고, 요금제별 한도는 바뀔 수 있으니 공식 표에서 확인하세요.", src: [{ t: "구글 도움말 — 워크스페이스 AI 사용 한도", u: "https://knowledge.workspace.google.com/admin/generative-ai/workspace-with-gemini/about-ai-usage-limits" }], date: "2026-12-29" },
+      { was: "회사 계정으로 쓰면 무엇을 넣어도 모델 개선에 쓰이지 않는다.", now: "회사 계정의 **기본값**은 맞습니다. 다만 답변에 **👍·👎 평가를 보내면 그 대화 전체**가 보관되고 학습에 쓰일 수 있으니, 이용자 정보가 든 대화에는 누르지 마세요. 관리자가 조직 설정에서 평가 기능을 끌 수도 있습니다. 「학습에 안 쓰인다」가 「개인정보를 넣어도 된다」는 뜻은 아닙니다.", src: [{ t: "Claude 개인정보 센터 — 모델 학습과 내 데이터", u: "https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training" }], date: "2026-12-30" },
+      { was: "새 논문 소식을 알려 주는 예약 작업은 컴퓨터를 켜 두어야 한다.", now: "**인터넷 자료만 조사하는 일**은 클라우드 예약 작업으로 돌리면 컴퓨터가 꺼져 있어도 됩니다. **내 컴퓨터 폴더**를 쓰는 일만 컴퓨터와 클로드 앱을 켜 두어야 합니다.", src: [{ t: "Claude 도움말 — 예약 작업", u: "https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork.md" }], date: "2026-12-30" },
+      { was: "예약 시각을 분까지 적으면 그 시각에 도착한다.", now: "예약 시각은 **일을 시작하는 시각**이고, 몇 분 늦게 시작하기도 합니다. 9시에 받아야 하면 **8시 50분처럼 앞당기고 정각은 피해** 잡으세요. 컴퓨터가 꺼져 놓친 작업은 다시 켰을 때 가장 최근 것 한 번만 뒤늦게 돕니다.", src: [{ t: "Claude Code 문서 — 데스크톱 예약 작업", u: "https://code.claude.com/docs/en/desktop-scheduled-tasks" }], date: "2026-12-30" },
+      { was: "조직 지침을 저장하면 바로 모든 직원에게 적용된다.", now: "적용까지 **최대 1시간**이 걸리고 3,000자까지 쓸 수 있습니다. 엑셀·워드·파워포인트·아웃룩 안의 클로드에는 적용되지 않습니다. 부탁에 가까운 지침이라 **개인정보 입력을 막는 장치로 믿으면 안 됩니다.**", src: [{ t: "Claude 도움말 — 조직 지침", u: "https://support.claude.com/en/articles/14546867-set-organization-instructions" }], date: "2026-12-30" },
+      { was: "맡긴 폴더 밖은 읽기만 하고 고치지는 못한다.", now: "기본은 **허락을 물어보는 것**입니다. 허락을 누르면 폴더 밖의 파일도 고칠 수 있으니, 어떤 파일인지 읽어 보고 누르세요.", src: [{ t: "Claude Code 문서 — 권한", u: "https://code.claude.com/docs/en/permissions" }], date: "2026-12-30" },
     ],
     /* 현장에서 나온 질문 — 녹음에서 수강생이 실제로 물은 것 */
     qa: [
